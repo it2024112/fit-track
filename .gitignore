@@ -28,3 +28,8 @@ replay_pid*
    application-local.properties
    application-secret.properties
    
+.idea/
+target/
+.env
+application-local.properties
+application-secret.properties
