@@ -70,15 +70,6 @@ Constraint: **UNIQUE (trainer_id, start_time)**, δηλαδή ο ίδιος trai
 | refund_idempotency_key | varchar | **UNIQUE**, προαιρετικό. Το κλειδί που στέλνουμε στην επιστροφή |
 | created_at / updated_at | timestamp | NOT NULL |
 
-Τι σημαίνει κάθε κωδικός (στα ελληνικά, όπως στο `use-cases.md`):
-
-| Κωδικός | Κατάσταση |
-|---|---|
-| `PENDING` | ΣΕ ΑΝΑΜΟΝΗ |
-| `CHARGE_IN_PROGRESS` | ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ |
-| `CONFIRMED` | ΕΠΙΒΕΒΑΙΩΜΕΝΟ |
-| `CHARGE_FAILED` | ΑΠΟΤΥΧΙΑ ΧΡΕΩΣΗΣ |
-| `CANCELLED` | ΑΚΥΡΩΜΕΝΟ |
 
 Τα δύο idempotency keys τα κρατάμε στη βάση. Έτσι, αν χρειαστεί να ξαναστείλουμε μια χρέωση ή μια επιστροφή (π.χ. μετά από timeout ή restart), στέλνουμε σίγουρα το ίδιο κλειδί με την πρώτη φορά.
 
