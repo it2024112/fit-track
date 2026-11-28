@@ -6,7 +6,7 @@
 
 - Χρησιμοποιούμε **PostgreSQL**, σε **δικό της container**, ξεχωριστά από την εφαρμογή.
 - Η εφαρμογή συνδέεται σε αυτήν μέσω δικτύου (JDBC, port 5432). Μέσα στο Docker Compose τη βρίσκει με το όνομά της και όχι με IP: `jdbc:postgresql://fittrack-db:5432/fittrack`. Το URL το διαβάζουμε από τις ρυθμίσεις.
-- Από τη Java μιλάμε με τη βάση μέσω JPA / Hibernate (Spring Data JPA repositories). Έτσι δεν γράφουμε SQL με το χέρι για τα απλά πράγματα.
+- Από τη Java μιλάμε με τη βάση μέσω JPA / Hibernate (Spring Data JPA repositories). 
 - **Γιατί όχι H2:** η H2 τρέχει μέσα στην ίδια την εφαρμογή. Η εκφώνηση τη δέχεται μόνο για τα βασικά, όχι για «remote DB».
 - **Κωδικοί:** το username και το password της βάσης τα διαβάζουμε από το `.env`, που δεν ανεβαίνει στο GitHub.
 
