@@ -1,0 +1,381 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="_Axl0qMokRVclkr9gMYz">
+    <mxGraphModel dx="2572" dy="1416" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2339" pageHeight="3300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-1" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-3" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EqmIV_KR0crf5nqsFJj-11">
+          <mxGeometry relative="1" x="0.0183" as="geometry">
+            <Array as="points">
+              <mxPoint x="907" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-2" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="2. book(userId, slotId)" vertex="1">
+          <mxGeometry relative="1" x="0.4775" y="1" as="geometry">
+            <mxPoint x="-61" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;UserPagesController&lt;/span&gt;" vertex="1">
+          <mxGeometry height="1800" width="130" x="690" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-4" parent="-EqmIV_KR0crf5nqsFJj-3" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="890" width="10" x="60" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":TrainerPagesController" vertex="1">
+          <mxGeometry height="1800" width="140" x="850" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-6" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-10" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1550" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-7" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#1F6FB2;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="3.&amp;nbsp;SELECT slot + COUNT ενεργών (R2, R1)" vertex="1">
+          <mxGeometry relative="1" x="0.1963" y="1" as="geometry">
+            <mxPoint y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-8" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-10" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-9" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontSize,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontColor=#1F6FB2;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;" value="10. BEGIN · SELECT user FOR UPDATE" vertex="1">
+          <mxGeometry relative="1" x="0.2454" y="2" as="geometry">
+            <mxPoint x="-63" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-10" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":BookingService" vertex="1">
+          <mxGeometry height="1800" width="100" x="1010" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-11" parent="-EqmIV_KR0crf5nqsFJj-10" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="800" width="10" x="45" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-12" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":AppointmentService" vertex="1">
+          <mxGeometry height="1800" width="120" x="1170" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-13" parent="-EqmIV_KR0crf5nqsFJj-12" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="530" width="10" x="55" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-14" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-16" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-15" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#1F6FB2;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="6. GET /api/v1/members/{id}/balance · Bearer" vertex="1">
+          <mxGeometry relative="1" x="0.4028" as="geometry">
+            <mxPoint x="-54" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-16" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":SessionsHttpAdapter" vertex="1">
+          <mxGeometry height="1800" width="140" x="1330" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-17" parent="-EqmIV_KR0crf5nqsFJj-16" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="150" width="10" x="65" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-18" parent="-EqmIV_KR0crf5nqsFJj-16" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="180" width="10" x="65" y="1270" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-19" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":«database» fittrack-db" vertex="1">
+          <mxGeometry height="1800" width="150" x="1490" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-20" parent="-EqmIV_KR0crf5nqsFJj-19" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="100" width="10" x="70" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-21" parent="-EqmIV_KR0crf5nqsFJj-19" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="30" width="10" x="70" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-22" parent="-EqmIV_KR0crf5nqsFJj-19" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="20" width="10" x="70" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-23" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":«external» Sessions Service" vertex="1">
+          <mxGeometry height="1800" width="170" x="1650" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-24" parent="-EqmIV_KR0crf5nqsFJj-23" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="80" width="10" x="80" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-25" parent="-EqmIV_KR0crf5nqsFJj-23" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="100" width="10" x="80" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-26" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-28" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="729.4999999999995" y="1290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-27" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#1F6FB2;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="17. POST /trainer/appointments/{id}/accept" vertex="1">
+          <mxGeometry relative="1" x="0.2599" y="2" as="geometry">
+            <mxPoint x="-48" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-28" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;labelPerimeter=1;" value="Trainer" vertex="1">
+          <mxGeometry height="1800" width="20" x="530" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-29" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;labelPerimeter=1;" value="Χρηστης" vertex="1">
+          <mxGeometry height="1800" width="20" x="370" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-30" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-19" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-10" value="4. slot AVAILABLE, ενεργά &amp;lt; 20">
+          <mxGeometry relative="1" x="-0.2317" as="geometry">
+            <Array as="points">
+              <mxPoint x="1312" y="450" />
+            </Array>
+            <mxPoint x="1410" y="450" as="sourcePoint" />
+            <mxPoint x="1330" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-31" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-11" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EqmIV_KR0crf5nqsFJj-16" value="5. getBalance(userId)">
+          <mxGeometry relative="1" width="80" x="-0.0135" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1229.75" y="490" />
+            </Array>
+            <mxPoint x="1060" y="490" as="sourcePoint" />
+            <mxPoint x="1140" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-32" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-23" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-16" value="7. 200 {availableSessions: 20}">
+          <mxGeometry relative="1" x="0.0418" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1565" y="570" />
+            </Array>
+            <mxPoint x="1668" y="570" as="sourcePoint" />
+            <mxPoint x="1588" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-33" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-16" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EqmIV_KR0crf5nqsFJj-10" value="8. 20">
+          <mxGeometry relative="1" x="-0.0029" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1230" y="610" />
+            </Array>
+            <mxPoint x="1320.5" y="610" as="sourcePoint" />
+            <mxPoint x="1240.5" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-34" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="9. έλεγχος R5 (≥ 1 συνεδρία)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1105" y="650" />
+              <mxPoint x="1105" y="680" />
+            </Array>
+            <mxPoint x="1055" y="650" as="sourcePoint" />
+            <mxPoint x="1060" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-35" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=0;fillColor=#ABA287;fontColor=#000000;strokeColor=#ABA287;" value="Η εξωτερική κλήση γίνεται ΠΡΙΝ ανοίξει η συναλλαγή" vertex="1">
+          <mxGeometry height="40" width="670" x="1080" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-36" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=290;height=20;" value="@Transactional · συναλλαγή κράτησης (R12)" vertex="1">
+          <mxGeometry height="260" width="560" x="1030" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-37" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-11" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;">
+          <mxGeometry relative="1" x="-0.0131" as="geometry">
+            <Array as="points">
+              <mxPoint x="1310" y="890" />
+            </Array>
+            <mxPoint x="1057.5" y="890" as="sourcePoint" />
+            <mxPoint x="1562.5" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-38" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontSize,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontColor=#1F6FB2;defaultLabelBackgroundColor=page;labelPadding=0 4;fontFamily=Helvetica;" value="11. ξανά έλεγχος R1, R2" vertex="1">
+          <mxGeometry relative="1" x="0.2322" y="2" as="geometry">
+            <mxPoint x="-63" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-39" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-11" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;">
+          <mxGeometry relative="1" x="-0.0131" as="geometry">
+            <Array as="points">
+              <mxPoint x="1310" y="970" />
+            </Array>
+            <mxPoint x="1057.5" y="970" as="sourcePoint" />
+            <mxPoint x="1562.5" y="970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-40" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#1F6FB2;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="13. UPDATE slot BOOKED" vertex="1">
+          <mxGeometry relative="1" x="0.2322" y="2" as="geometry">
+            <mxPoint x="-61" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-41" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-11" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;">
+          <mxGeometry relative="1" x="-0.008" as="geometry">
+            <Array as="points">
+              <mxPoint x="1312.5" y="1010" />
+            </Array>
+            <mxPoint x="1060" y="1010" as="sourcePoint" />
+            <mxPoint x="1565" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-42" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-41" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#1F6FB2;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="14. COMMIT" vertex="1">
+          <mxGeometry relative="1" x="0.236" y="2" as="geometry">
+            <mxPoint x="-61" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-43" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-11" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EqmIV_KR0crf5nqsFJj-3" value="15. appointment PENDING">
+          <mxGeometry relative="1" x="-0.1015" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="907.25" y="1090" />
+            </Array>
+            <mxPoint x="1060" y="1090" as="sourcePoint" />
+            <mxPoint x="980" y="1090" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-44" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-3" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-29" value="16. σελίδα «Σε αναμονή επιβεβαίωσης»">
+          <mxGeometry relative="1" x="0.144" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="569.75" y="1130" />
+            </Array>
+            <mxPoint x="760" y="1130" as="sourcePoint" />
+            <mxPoint x="680" y="1130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-45" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-5" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EqmIV_KR0crf5nqsFJj-12" value="18. accept(trainerId, appointmentId)">
+          <mxGeometry relative="1" width="80" x="-0.0935" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1074.9999999999998" y="1330" />
+            </Array>
+            <mxPoint x="1070.5" y="1330" as="sourcePoint" />
+            <mxPoint x="1150.5" y="1330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-46" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-13" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-21" value="19. R9, R6 · UPDATE CHARGE_IN_PROGRESS + key · COMMIT">
+          <mxGeometry relative="1" width="80" x="-0.0462" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1397.5" y="1375" />
+            </Array>
+            <mxPoint x="1260" y="1375" as="sourcePoint" />
+            <mxPoint x="1340" y="1375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-47" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EqmIV_KR0crf5nqsFJj-16" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;20. charge(userId, appointmentId, key)&lt;/font&gt;">
+          <mxGeometry relative="1" width="80" x="-0.056" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1269.9999999999998" y="1410" />
+            </Array>
+            <mxPoint x="1230" y="1410" as="sourcePoint" />
+            <mxPoint x="1310" y="1410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-48" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-16" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-23" value="21. POST /api/v1/charges · Bearer · Idempotency-Key">
+          <mxGeometry relative="1" width="80" x="0.0179" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1459.75" y="1450" />
+            </Array>
+            <mxPoint x="1440" y="1450" as="sourcePoint" />
+            <mxPoint x="1520" y="1450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-49" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-23" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-16" value="22. 201 {chargeId, remainingSessions: 19}">
+          <mxGeometry relative="1" x="0.009" as="geometry">
+            <Array as="points">
+              <mxPoint x="1577.4999999999995" y="1530" />
+            </Array>
+            <mxPoint x="1613.5" y="1530" as="sourcePoint" />
+            <mxPoint x="1533.5" y="1530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-50" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-16" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EqmIV_KR0crf5nqsFJj-12" value="23. chargeId">
+          <mxGeometry relative="1" x="0.0529" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1384.75" y="1570" />
+            </Array>
+            <mxPoint x="1450" y="1570" as="sourcePoint" />
+            <mxPoint x="1370" y="1570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-51" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=0;fillColor=#ABA287;fontColor=#000000;strokeColor=#ABA287;" value="Η χρέωση γίνεται ανάμεσα σε 2 σύντομες συναλλαγές · η τοπική συναλλαγή δεν καλύπτει τη Sessions Service" vertex="1">
+          <mxGeometry height="40" width="500" x="1250" y="1710" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-52" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=170;height=15;" value="@Transactional" vertex="1">
+          <mxGeometry height="80" width="380" x="1210" y="1610" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-53" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-13" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-22" value="24. UPDATE CONFIRMED + charge_id · COMMIT">
+          <mxGeometry relative="1" width="80" x="0.0092" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1399.7499999999998" y="1650" />
+            </Array>
+            <mxPoint x="1485.25" y="1650" as="sourcePoint" />
+            <mxPoint x="1565.25" y="1650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-54" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-12" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="-EqmIV_KR0crf5nqsFJj-5" value="25. CONFIRMED">
+          <mxGeometry relative="1" x="0.0935" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1075" y="1810" />
+            </Array>
+            <mxPoint x="1250.5" y="1810" as="sourcePoint" />
+            <mxPoint x="1170.5" y="1810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-55" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-5" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-28" value="26. σελίδα «Το ραντεβού επιβεβαιώθηκε»">
+          <mxGeometry relative="1" x="-0.0026" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="740" y="1850" />
+            </Array>
+            <mxPoint x="890.5" y="1850" as="sourcePoint" />
+            <mxPoint x="810.5" y="1850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-56" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-29" style="edgeStyle=sequenceEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=0;curved=0;defaultLabelBackgroundColor=page;labelPadding=0 4;fillColor=#dae8fc;strokeColor=#1F6FB2;fontColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="567" y="290" />
+            </Array>
+            <mxPoint x="380" y="290" as="sourcePoint" />
+            <mxPoint x="755" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-57" connectable="0" parent="-EqmIV_KR0crf5nqsFJj-56" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#1F6FB2;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1. POST /user/bookings {slotId} · session cookie" vertex="1">
+          <mxGeometry relative="1" x="-0.4866" as="geometry">
+            <mxPoint x="66" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-58" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="190" width="10" x="1560" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-59" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=140;height=15;" value="@Transactional" vertex="1">
+          <mxGeometry height="50" width="380" x="1210" y="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-60" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=0;fillColor=#BFBFBF;fontColor=#000000;strokeColor=#F5F5F5;" value="Μέρος Β · Αποδοχή και χρέωση (Ροή 2)" vertex="1">
+          <mxGeometry height="40" width="1410" x="350" y="1210" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-61" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=0;fillColor=#BFBFBF;fontColor=#000000;strokeColor=#F5F5F5;" value="Μέρος Α · Κράτηση (Ροή 1)" vertex="1">
+          <mxGeometry height="40" width="1390" x="360" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-62" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=280;height=40;fillColor=default;" value="sd D5 · Κράτηση και αποδοχή ραντεβού" vertex="1">
+          <mxGeometry height="1850" width="1550" x="290" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-63" parent="1" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="590" width="10" x="915" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="-EqmIV_KR0crf5nqsFJj-64" edge="1" parent="1" source="-EqmIV_KR0crf5nqsFJj-11" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#1F6FB2;strokeColor=#1F6FB2;" target="-EqmIV_KR0crf5nqsFJj-58" value="12. INSERT appointment PENDING">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1312.4999999999998" y="930" />
+            </Array>
+            <mxPoint x="1230" y="930" as="sourcePoint" />
+            <mxPoint x="1310" y="930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
