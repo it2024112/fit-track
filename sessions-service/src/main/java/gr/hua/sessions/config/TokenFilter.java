@@ -1,5 +1,6 @@
 package gr.hua.sessions.config;
 
+import org.springframework.core.annotation.Order;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,6 +16,8 @@ import java.time.Instant;
 
 // Ελέγχει το token σε κάθε αίτημα (M4), πριν φτάσει στους controllers.
 // /api/v1/** → SESSIONS_API_TOKEN · /admin/** → SESSIONS_ADMIN_TOKEN · τα υπόλοιπα (health) ελεύθερα
+
+@Order(1)
 @Component
 public class TokenFilter extends OncePerRequestFilter {
 
