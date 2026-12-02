@@ -7,6 +7,7 @@ import gr.hua.sessions.service.ChargeResult;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
+import gr.hua.sessions.service.RefundResult;
 
 // Τα endpoints της υπηρεσίας. Όλα κάτω από /api/v1 (εκεί ζητά token το TokenFilter)
 @RestController
@@ -57,5 +58,28 @@ public class SessionsController {
                 .map(ChargeResponse::from)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "CHARGE_NOT_FOUND",
                         "No charge with this idempotency key"));
+    }
+    // POST /api/v1/refunds (header Idempotency-Key υποχρεωτικό)
+    @PostMapping("/refunds")
+    public ResponseEntity<RefundResponse> refund(@RequestHeader("Idempotency-Key") String idempotencyKey,
+                                                 @Valid @RequestBody RefundRequest request) {
+        if (idempotencyKey.isBlank()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Idempotency-Key is required");
+        }
+
+        RefundResult result;
+        try {
+            result = service.refund(idempotencyKey, request.chargeId());
+        } catch (DataIntegrityViolationException e) {
+            // Είτε ίδιο κλειδί που πρόλαβε πρώτο (→ εκείνη η επιστροφή),
+            // είτε άλλη επιστροφή της ίδιας χρέωσης (→ 409)
+            result = service.findRefund(idempotencyKey)
+                    .map(r -> new RefundResult(r, false))
+                    .orElseThrow(() -> new ApiException(HttpStatus.CONFLICT, "ALREADY_REFUNDED",
+                            "Charge " + request.chargeId() + " has already been refunded"));
+        }
+
+        HttpStatus status = result.created() ? HttpStatus.CREATED : HttpStatus.OK;
+        return ResponseEntity.status(status).body(RefundResponse.from(result.refund()));
     }
 }

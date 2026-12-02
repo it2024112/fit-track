@@ -1,5 +1,6 @@
 package gr.hua.sessions.service;
 
+import gr.hua.sessions.domain.Refund;
 import gr.hua.sessions.api.ApiException;
 import gr.hua.sessions.domain.Charge;
 import org.springframework.http.HttpStatus;
@@ -68,7 +69,40 @@ public class SessionsService {
     public Optional<Charge> findCharge(String idempotencyKey) {
         return charges.findByIdempotencyKey(idempotencyKey);
     }
+    // POST /refunds: επιστροφή μίας συνεδρίας (M2, M3), σε μία συναλλαγή
+    @Transactional
+    public RefundResult refund(String idempotencyKey, String chargeId) {
+        // M2: ίδιο κλειδί → επιστρέφουμε την αρχική επιστροφή
+        Optional<Refund> existing = refunds.findByIdempotencyKey(idempotencyKey);
+        if (existing.isPresent()) {
+            return new RefundResult(existing.get(), false);
+        }
 
+        // M3: η χρέωση πρέπει να υπάρχει
+        Charge charge = charges.findById(chargeId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "CHARGE_NOT_FOUND",
+                        "Charge " + chargeId + " does not exist"));
+
+        // M3: και να μην έχει ήδη επιστραφεί
+        if (refunds.existsByChargeId(chargeId)) {
+            throw new ApiException(HttpStatus.CONFLICT, "ALREADY_REFUNDED",
+                    "Charge " + chargeId + " has already been refunded");
+        }
+
+        members.increment(charge.getMemberId());
+        int remaining = members.findById(charge.getMemberId()).orElseThrow().getAvailableSessions();
+
+        Refund refund = new Refund(newId("rf_"), chargeId, idempotencyKey, remaining);
+        // Αν ταυτόχρονα πρόλαβε άλλη επιστροφή της ίδιας χρέωσης, αποτυγχάνει εδώ
+        // (UNIQUE charge_id) και γίνεται rollback, μαζί με την πρόσθεση
+        refunds.saveAndFlush(refund);
+        return new RefundResult(refund, true);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Refund> findRefund(String idempotencyKey) {
+        return refunds.findByIdempotencyKey(idempotencyKey);
+    }
     // Νέο id τύπου ch_8f2a91c03b7e
     private static String newId(String prefix) {
         return prefix + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
