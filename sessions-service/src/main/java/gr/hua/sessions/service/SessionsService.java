@@ -1,5 +1,10 @@
 package gr.hua.sessions.service;
 
+import gr.hua.sessions.api.ApiException;
+import gr.hua.sessions.domain.Charge;
+import org.springframework.http.HttpStatus;
+import java.util.Optional;
+import java.util.UUID;
 import gr.hua.sessions.domain.Member;
 import gr.hua.sessions.repository.ChargeRepository;
 import gr.hua.sessions.repository.MemberRepository;
@@ -31,5 +36,41 @@ public class SessionsService {
         return members.findById(memberId)
                 .map(Member::getAvailableSessions)
                 .orElse(INITIAL_SESSIONS);
+    }
+    // POST /charges: χρέωση μίας συνεδρίας (M1, M2, M5), όλα σε μία συναλλαγή
+    @Transactional
+    public ChargeResult charge(String idempotencyKey, long memberId, long appointmentId) {
+        // M2: ίδιο κλειδί → επιστρέφουμε την αρχική χρέωση, χωρίς νέα αφαίρεση
+        Optional<Charge> existing = charges.findByIdempotencyKey(idempotencyKey);
+        if (existing.isPresent()) {
+            return new ChargeResult(existing.get(), false);
+        }
+
+        // M5: πρώτη φορά που βλέπουμε το μέλος → καταχωρείται με 20
+        members.insertIfMissing(memberId, INITIAL_SESSIONS);
+
+        // M1: αφαίρεση 1 συνεδρίας μόνο αν υπάρχει υπόλοιπο
+        if (members.decrementIfAvailable(memberId) == 0) {
+            throw new ApiException(HttpStatus.CONFLICT, "INSUFFICIENT_SESSIONS",
+                    "Member " + memberId + " has no available sessions");
+        }
+
+        int remaining = members.findById(memberId).orElseThrow().getAvailableSessions();
+        Charge charge = new Charge(newId("ch_"), idempotencyKey, memberId, appointmentId, remaining);
+        // saveAndFlush: γράφει αμέσως, ώστε αν το κλειδί υπάρχει ήδη (ταυτόχρονο αίτημα)
+        // να αποτύχει εδώ και να γίνει rollback όλη η συναλλαγή, μαζί με την αφαίρεση
+        charges.saveAndFlush(charge);
+        return new ChargeResult(charge, true);
+    }
+
+    // GET /charges?idempotencyKey=...: υπάρχει χρέωση με αυτό το κλειδί;
+    @Transactional(readOnly = true)
+    public Optional<Charge> findCharge(String idempotencyKey) {
+        return charges.findByIdempotencyKey(idempotencyKey);
+    }
+
+    // Νέο id τύπου ch_8f2a91c03b7e
+    private static String newId(String prefix) {
+        return prefix + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
     }
 }

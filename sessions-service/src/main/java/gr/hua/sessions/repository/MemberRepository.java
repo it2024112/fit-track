@@ -24,7 +24,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     // Επιστρέφει 1 αν έγινε η αφαίρεση, 0 αν το υπόλοιπο ήταν ήδη 0.
     // Ο έλεγχος και η αφαίρεση γίνονται σε μία εντολή, οπότε δύο ταυτόχρονες
     // χρεώσεις δεν μπορούν να κατεβάσουν το υπόλοιπο κάτω από 0.
-    @Modifying
+    @Modifying(clearAutomatically = true)
     @Query("""
             UPDATE Member m SET m.availableSessions = m.availableSessions - 1
             WHERE m.memberId = :memberId AND m.availableSessions > 0
@@ -32,7 +32,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     int decrementIfAvailable(@Param("memberId") Long memberId);
 
     // Επιστροφή συνεδρίας (refund): προσθέτει 1
-    @Modifying
+    @Modifying(clearAutomatically = true)
     @Query("""
             UPDATE Member m SET m.availableSessions = m.availableSessions + 1
             WHERE m.memberId = :memberId
