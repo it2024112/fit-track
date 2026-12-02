@@ -144,11 +144,15 @@
 { "delayMs": 5000, "errorRate": 0.0, "errorStatus": 503, "malformedResponse": false }
 ```
 
-| Πεδίο | Τι κάνει |
-|---|---|
-| `delayMs` | Κάθε απάντηση αργεί τόσα milliseconds |
-| `errorRate` / `errorStatus` | Αυτό το ποσοστό των κλήσεων απαντάει με το 5xx που δώσαμε |
-| `malformedResponse` | Στέλνει χαλασμένο JSON |
+Όλα τα πεδία είναι προαιρετικά. Όσα δεν στέλνουμε σημαίνουν «καμία βλάβη» (για το `errorStatus` η προεπιλογή είναι 503). Η απάντηση είναι η ρύθμιση που ισχύει τώρα.
+
+| Πεδίο | Τι κάνει | Γίνεται η πράξη; |
+|---|---|---|
+| `delayMs` | Κάθε απάντηση αργεί τόσα milliseconds | **Ναι.** Η υπηρεσία κάνει πρώτα τη δουλειά (π.χ. τη χρέωση) και μετά αργεί να απαντήσει. Έτσι δείχνουμε ότι μετά από timeout η χρέωση μπορεί να έχει γίνει |
+| `errorRate` / `errorStatus` | Αυτό το ποσοστό των κλήσεων (0 έως 1) απαντάει με το 5xx που δώσαμε, με σώμα `{"error":"SIMULATED_FAULT", ...}` | **Όχι.** Απαντάει αμέσως, χωρίς να κάνει τίποτα, οπότε το retry είναι ασφαλές |
+| `malformedResponse` | Στέλνει χαλασμένο, μισό JSON | **Ναι.** Η πράξη γίνεται, αλλά η απάντηση δεν διαβάζεται |
+
+Οι βλάβες ισχύουν μόνο για το `/api/v1/**`, όχι για το `/admin` και το `/actuator/health`. Ο έλεγχος του token γίνεται πάντα πρώτα, κανονικά. Η ρύθμιση κρατιέται στη μνήμη, άρα μετά από restart η υπηρεσία ξεκινά χωρίς βλάβες.
 
 Με `DELETE /admin/faults` γυρνάει στο κανονικό. Το FitTrack δεν καλεί ποτέ αυτά τα endpoints. Τα χρησιμοποιούμε μόνο εμείς στα tests.
 
@@ -157,10 +161,13 @@
 - Ξεχωριστή εφαρμογή Spring Boot, στο port **8081**.
 - Έχει **δική της** PostgreSQL, σε δικό της container. Αν πέσει η βάση του FitTrack η υπηρεσία συνεχίζει να δουλεύει, και το ανάποδο.
 - Τα δεδομένα μένουν και μετά από restart. Αυτό το χρειαζόμαστε για να δείξουμε το reconciliation.
-- Πίνακες που σκεφτόμαστε:
-  - `members` (member_id, available_sessions)
-  - `charges` (charge_id, idempotency_key μοναδικό, member_id, appointment_id, status, created_at)
-  - `refunds` (refund_id, charge_id μοναδικό, idempotency_key μοναδικό, created_at)
+- Οι πίνακες φτιάχνονται με Flyway (`sessions-service/src/main/resources/db/migration/V1__schema.sql`), όπως και στο FitTrack. Για καθαρή βάση: `docker compose down -v`.
+  - `members` (member_id, available_sessions, created_at). Το υπόλοιπο δεν μπορεί να γίνει αρνητικό (CHECK στη βάση)
+  - `charges` (charge_id, idempotency_key μοναδικό, member_id, appointment_id, status, remaining_sessions, created_at)
+  - `refunds` (refund_id, charge_id μοναδικό, idempotency_key μοναδικό, remaining_sessions, created_at)
+- Το `remaining_sessions` κρατάει το υπόλοιπο τη στιγμή της χρέωσης ή της επιστροφής, ώστε μια επανάληψη με το ίδιο κλειδί να παίρνει **ακριβώς** την ίδια απάντηση.
+- Ένα μέλος γράφεται στον πίνακα `members` την πρώτη φορά που χρεώνεται. Το `GET /balance` δεν γράφει τίποτα· για μέλος που δεν υπάρχει απαντάει 20.
+- Αν έρθει ίδιο `Idempotency-Key` με διαφορετικό σώμα, η υπηρεσία επιστρέφει την αρχική χρέωση/επιστροφή, χωρίς να ελέγξει το σώμα. Το FitTrack φτιάχνει ένα κλειδί ανά ραντεβού, οπότε δεν συμβαίνει στην πράξη.
 
 ## 7. Τι μένει για τη Φάση 2
 
