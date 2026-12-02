@@ -18,6 +18,9 @@ fittrack:
   sessions:
     base-url: ${SESSIONS_BASE_URL}
     api-token: ${SESSIONS_API_TOKEN}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: 60
 
 management:
   endpoints:
