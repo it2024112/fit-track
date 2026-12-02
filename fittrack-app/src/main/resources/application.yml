@@ -10,9 +10,11 @@ spring:
     password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: none        # τους πίνακες θα τους φτιάχνουμε εμείς (απόφαση στο Βήμα 2)
+      ddl-auto: validate
     open-in-view: false
-
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
 # Δικές μας ρυθμίσεις για τη Sessions Service
 fittrack:
   sessions:
