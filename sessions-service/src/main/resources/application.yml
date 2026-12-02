@@ -10,7 +10,10 @@ spring:
     password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: none        # τους πίνακες θα τους φτιάχνουμε εμείς (απόφαση στο Βήμα 2)
+      jpa:
+        hibernate:
+          ddl-auto: validate
+        open-in-view: false
     open-in-view: false
 
 # Tokens της υπηρεσίας
