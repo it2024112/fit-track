@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Εγγραφή · FitTrack</title></head>
+<body>
+<h1>Εγγραφή</h1>
+
+<!-- ΠΡΟΣΩΡΙΝΟ μέχρι να μπει η αποθήκευση -->
+<p th:if="${validOnly}" style="color:green">
+    Τα στοιχεία είναι έγκυρα. (Η αποθήκευση θα προστεθεί όταν μπει ο πίνακας χρηστών.)
+</p>
+
+<!-- Λίστα με όλα τα σφάλματα, αν υπάρχουν -->
+<div th:if="${#fields.hasErrors('${form.*}')}" style="color:red">
+    <p>Διορθώστε τα παρακάτω:</p>
+</div>
+
+<form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+    <label>Ονοματεπώνυμο
+        <input type="text" th:field="*{fullName}">
+    </label>
+    <span th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" style="color:red"></span>
+    <br>
+
+    <label>Email
+        <input type="email" th:field="*{email}">
+    </label>
+    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></span>
+    <br>
+
+    <label>Κωδικός
+        <input type="password" th:field="*{password}">
+    </label>
+    <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:red"></span>
+    <br>
+
+    <label>Επιβεβαίωση κωδικού
+        <input type="password" th:field="*{confirmPassword}">
+    </label>
+    <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" style="color:red"></span>
+    <br>
+
+    <button type="submit">Εγγραφή</button>
+</form>
+
+<p><a th:href="@{/login}">Έχετε ήδη λογαριασμό; Σύνδεση</a></p>
+</body>
+</html>
