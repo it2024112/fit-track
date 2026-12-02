@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fittrack-app
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none        # τους πίνακες θα τους φτιάχνουμε εμείς (απόφαση στο Βήμα 2)
+    open-in-view: false
+
+# Δικές μας ρυθμίσεις για τη Sessions Service
+fittrack:
+  sessions:
+    base-url: ${SESSIONS_BASE_URL}
+    api-token: ${SESSIONS_API_TOKEN}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

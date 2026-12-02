@@ -1,0 +1,25 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: sessions-service
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none        # τους πίνακες θα τους φτιάχνουμε εμείς (απόφαση στο Βήμα 2)
+    open-in-view: false
+
+# Tokens της υπηρεσίας
+sessions:
+  api-token: ${SESSIONS_API_TOKEN}
+  admin-token: ${SESSIONS_ADMIN_TOKEN}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
