@@ -7,7 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-// Αναζήτηση trainers με βάση την ειδικότητα (FR3).
+// Αναζήτηση trainers με βάση την ειδικότητα (FR1).
 @Service
 public class TrainerService {
 

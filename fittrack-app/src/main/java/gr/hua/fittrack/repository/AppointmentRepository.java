@@ -11,24 +11,29 @@ import java.util.List;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
 
-    // Πόσα ενεργά μελλοντικά ραντεβού έχει ο χρήστης (R1, όριο 20)
-    long countByUserIdAndStatusInAndSlotStartTimeAfter(
-            Long userId, Collection<AppointmentStatus> statuses, LocalDateTime now);
+    // R1: πόσα ενεργά μελλοντικά ραντεβού έχει ο χρήστης
+    long countByUserIdAndStatusInAndSlotStartTimeAfter(long userId,
+                                                       Collection<AppointmentStatus> statuses,
+                                                       LocalDateTime after);
 
-    // Τα ραντεβού ενός χρήστη, με το slot και τον trainer (FR7)
+    // Τα ραντεβού του χρήστη (φέρνει μαζί το slot και τον trainer)
     @EntityGraph(attributePaths = {"slot", "slot.trainer"})
-    List<Appointment> findByUserIdOrderBySlotStartTimeDesc(Long userId);
+    List<Appointment> findByUserIdOrderBySlotStartTimeDesc(long userId);
 
-    // Τα ραντεβού ενός trainer, με το slot και τον χρήστη (FR11)
+    // Τα ραντεβού του trainer (φέρνει μαζί το slot και τον χρήστη)
     @EntityGraph(attributePaths = {"slot", "user"})
-    List<Appointment> findBySlotTrainerIdOrderBySlotStartTimeDesc(Long trainerId);
+    List<Appointment> findBySlotTrainerIdOrderBySlotStartTimeDesc(long trainerId);
 
-    // Υπάρχει ενεργό ραντεβού σε αυτό το slot; (FR10: διαγραφή slot μόνο αν δεν υπάρχει)
-    boolean existsBySlotIdAndStatusIn(Long slotId, Collection<AppointmentStatus> statuses);
+    // FR10: έχει το slot ενεργό ραντεβού;
+    boolean existsBySlotIdAndStatusIn(long slotId, Collection<AppointmentStatus> statuses);
 
-    // Έχει ο trainer ραντεβού με αυτόν τον χρήστη; (FR17, R9: προβολή προόδου)
-    boolean existsBySlotTrainerIdAndUserId(Long trainerId, Long userId);
+    // Έχει το slot οποιοδήποτε ραντεβού (και ακυρωμένο); Τότε δεν σβήνεται (foreign key).
+    boolean existsBySlotId(long slotId);
 
-    // Ραντεβού σε συγκεκριμένη κατάσταση, π.χ. CHARGE_IN_PROGRESS για το reconciliation (Χ5)
+    // FR17 / R9: έχει ο trainer ραντεβού με αυτόν τον χρήστη;
+    boolean existsBySlotTrainerIdAndUserId(long trainerId, long userId);
+
+    // Για το reconciliation: τα ραντεβού σε μια κατάσταση (π.χ. CHARGE_IN_PROGRESS)
+    @EntityGraph(attributePaths = {"slot", "user"})
     List<Appointment> findByStatus(AppointmentStatus status);
 }
