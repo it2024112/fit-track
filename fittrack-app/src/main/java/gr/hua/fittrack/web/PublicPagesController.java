@@ -1,6 +1,8 @@
 package gr.hua.fittrack.web;
 
 import gr.hua.fittrack.dto.RegisterForm;
+import gr.hua.fittrack.exception.EmailAlreadyUsedException;
+import gr.hua.fittrack.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -13,6 +15,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class PublicPagesController {
+
+    private final UserService userService;
+
+    public PublicPagesController(UserService userService) {
+        this.userService = userService;
+    }
 
     @GetMapping("/")
     public String home(Authentication auth, Model model) {
@@ -40,22 +48,24 @@ public class PublicPagesController {
     /** Δέχεται τη φόρμα εγγραφής. */
     @PostMapping("/register")
     public String register(@Valid @ModelAttribute("form") RegisterForm form,
-                           BindingResult result,
-                           Model model) {
+                           BindingResult result) {
         // Έλεγχος που δεν γίνεται με annotation: οι δύο κωδικοί πρέπει να ταιριάζουν
         if (form.getPassword() != null
                 && !form.getPassword().equals(form.getConfirmPassword())) {
             result.rejectValue("confirmPassword", "mismatch", "Οι κωδικοί δεν ταιριάζουν");
         }
-
-        // Αν υπάρχει έστω ένα σφάλμα, ξαναδείχνουμε τη φόρμα με τα μηνύματα
         if (result.hasErrors()) {
             return "register";
         }
 
-        // ΠΡΟΣΩΡΙΝΟ: η αποθήκευση στη βάση (UserService.register) μπαίνει
-        // μόλις γίνει merge το User / UserRepository του Χρίστου.
-        model.addAttribute("validOnly", true);
-        return "register";
+        try {
+            userService.register(form.getFullName(), form.getEmail(), form.getPassword());
+        } catch (EmailAlreadyUsedException e) {
+            result.rejectValue("email", "taken", "Υπάρχει ήδη λογαριασμός με αυτό το email");
+            return "register";
+        }
+
+        // Επιτυχία: πάμε στο login με πράσινο μήνυμα
+        return "redirect:/login?registered";
     }
 }
