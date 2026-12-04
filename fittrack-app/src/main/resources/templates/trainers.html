@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Trainers · FitTrack</title></head>
+<body>
+<h1>Trainers</h1>
+
+<form th:action="@{/trainers}" method="get">
+    <label>Ειδικότητα
+        <input type="text" name="specialty" th:value="${specialty}" placeholder="π.χ. Αντοχή">
+    </label>
+    <button type="submit">Αναζήτηση</button>
+    <a th:href="@{/trainers}">Όλοι</a>
+</form>
+
+<p th:if="${#lists.isEmpty(trainers)}">Δεν βρέθηκαν trainers.</p>
+
+<table th:unless="${#lists.isEmpty(trainers)}" border="1" cellpadding="6">
+    <tr>
+        <th>Όνομα</th>
+        <th>Ειδικότητα</th>
+        <th>Βιογραφικό</th>
+    </tr>
+    <tr th:each="t : ${trainers}">
+        <td th:text="${t.fullName}">Όνομα</td>
+        <td th:text="${t.specialty}">Ειδικότητα</td>
+        <td th:text="${t.bio}">Βιογραφικό</td>
+    </tr>
+</table>
+
+<p><a th:href="@{/}">Αρχική</a></p>
+</body>
+</html>

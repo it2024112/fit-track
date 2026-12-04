@@ -12,14 +12,18 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import gr.hua.fittrack.service.TrainerService;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class PublicPagesController {
 
     private final UserService userService;
+    private final TrainerService trainerService;
 
-    public PublicPagesController(UserService userService) {
+    public PublicPagesController(UserService userService, TrainerService trainerService) {
         this.userService = userService;
+        this.trainerService = trainerService;
     }
 
     @GetMapping("/")
@@ -36,6 +40,14 @@ public class PublicPagesController {
     @GetMapping("/login")
     public String login() {
         return "login";
+    }
+
+    /** Αναζήτηση trainers  */
+    @GetMapping("/trainers")
+    public String trainers(@RequestParam(required = false) String specialty, Model model) {
+        model.addAttribute("specialty", specialty);
+        model.addAttribute("trainers", trainerService.search(specialty));
+        return "trainers";
     }
 
     /** Δείχνει την άδεια φόρμα εγγραφής. */
