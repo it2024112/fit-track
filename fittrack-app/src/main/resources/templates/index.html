@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>FitTrack</title></head>
+<body>
+<h1>FitTrack</h1>
+
+<p th:if="${param.logout}">Αποσυνδεθήκατε.</p>
+
+<div th:if="${loggedIn}">
+    <p>Συνδεδεμένος ως <b th:text="${username}">email</b></p>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Αποσύνδεση</button>
+    </form>
+</div>
+
+<div th:unless="${loggedIn}">
+    <a th:href="@{/login}">Σύνδεση</a> ·
+    <a th:href="@{/register}">Εγγραφή</a>
+</div>
+</body>
+</html>

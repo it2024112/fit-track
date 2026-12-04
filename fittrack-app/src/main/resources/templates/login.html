@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Σύνδεση · FitTrack</title></head>
+<body>
+<h1>Σύνδεση</h1>
+
+<p th:if="${param.error}" style="color:red">Λάθος email ή κωδικός.</p>
+<p th:if="${param.registered}" style="color:green">Η εγγραφή ολοκληρώθηκε. Συνδεθείτε.</p>
+
+<!-- Το th:action βάζει αυτόματα το κρυφό CSRF token -->
+<form th:action="@{/login}" method="post">
+    <label>Email <input type="email" name="email" required></label><br>
+    <label>Κωδικός <input type="password" name="password" required></label><br>
+    <button type="submit">Σύνδεση</button>
+</form>
+
+<p><a th:href="@{/register}">Δεν έχετε λογαριασμό; Εγγραφή</a></p>
+</body>
+</html>

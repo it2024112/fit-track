@@ -65,6 +65,7 @@ services:
       DB_PASSWORD: ${FITTRACK_DB_PASSWORD}
       SESSIONS_BASE_URL: http://sessions-service:8081/api/v1
       SESSIONS_API_TOKEN: ${SESSIONS_API_TOKEN}
+      JWT_SECRET: ${JWT_SECRET}
     ports:
       - "8080:8080"
     depends_on:
