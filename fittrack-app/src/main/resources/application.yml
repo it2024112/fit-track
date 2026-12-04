@@ -20,6 +20,10 @@ fittrack:
   sessions:
     base-url: ${SESSIONS_BASE_URL}
     api-token: ${SESSIONS_API_TOKEN}
+    connect-timeout: 1s       # πόσο περιμένουμε να συνδεθούμε
+    read-timeout: 2s          # πόσο περιμένουμε την απάντηση
+    max-attempts: 3           # συνολικές προσπάθειες (1 + 2 retry)
+    initial-backoff: 300ms    # αναμονή πριν το 1ο retry (μετά διπλασιάζεται)
   jwt:
     secret: ${JWT_SECRET}
     expiration-minutes: 60
