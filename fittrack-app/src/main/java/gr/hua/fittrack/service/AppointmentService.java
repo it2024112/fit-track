@@ -5,34 +5,35 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-// Λίστες ραντεβού και αλλαγές κατάστασης (FR6, FR7, FR11, FR12).
+// Λίστες ραντεβού και αλλαγές κατάστασης (FR7, FR11, FR12, FR13, FR14).
 @Service
 public class AppointmentService {
 
-    // Τα ραντεβού του χρήστη.
+    // Τα ραντεβού του χρήστη (FR7).
     public List<AppointmentView> listForUser(String userEmail) {
         throw new UnsupportedOperationException("Δεν έχει υλοποιηθεί ακόμα");
     }
 
-    // Τα ραντεβού του trainer.
+    // Τα ραντεβού του trainer (FR11).
     public List<AppointmentView> listForTrainer(String trainerEmail) {
         throw new UnsupportedOperationException("Δεν έχει υλοποιηθεί ακόμα");
     }
 
-    // Αποδοχή από trainer: χρεώνει μία συνεδρία. Πετάει NotFoundException,
+    // Αποδοχή από trainer: χρεώνει μία συνεδρία (FR12). Πετάει NotFoundException,
     // BusinessRuleException (APPOINTMENT_IN_PAST, INVALID_STATE, INSUFFICIENT_SESSIONS).
     public AppointmentView accept(String trainerEmail, long appointmentId) {
         throw new UnsupportedOperationException("Δεν έχει υλοποιηθεί ακόμα");
     }
 
-    // Απόρριψη από trainer. Πετάει NotFoundException, BusinessRuleException (INVALID_STATE).
+    // Απόρριψη από trainer (FR13). Πετάει NotFoundException, BusinessRuleException (INVALID_STATE).
     public AppointmentView reject(String trainerEmail, long appointmentId) {
         throw new UnsupportedOperationException("Δεν έχει υλοποιηθεί ακόμα");
     }
 
-    // Ακύρωση από χρήστη: αν είχε χρεωθεί, γίνεται επιστροφή. Πετάει NotFoundException,
-    // BusinessRuleException (INVALID_STATE).
-    public AppointmentView cancel(String userEmail, long appointmentId) {
+    // Ακύρωση επιβεβαιωμένου ραντεβού ΜΟΝΟ από τον trainer (FR14, R7).
+    // Γίνεται επιστροφή της συνεδρίας (R8). Ο χρήστης δεν ακυρώνει ραντεβού.
+    // Πετάει NotFoundException, BusinessRuleException (INVALID_STATE).
+    public AppointmentView cancel(String trainerEmail, long appointmentId) {
         throw new UnsupportedOperationException("Δεν έχει υλοποιηθεί ακόμα");
     }
 }
