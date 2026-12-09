@@ -38,9 +38,13 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     // FR17 / R9: έχει ο trainer ραντεβού με αυτόν τον χρήστη;
     boolean existsBySlotTrainerIdAndUserId(long trainerId, long userId);
 
-    // Για το reconciliation: τα ραντεβού σε μια κατάσταση (π.χ. CHARGE_IN_PROGRESS)
+    // Τα ραντεβού σε μια κατάσταση (π.χ. CHARGE_IN_PROGRESS)
     @EntityGraph(attributePaths = {"slot", "user"})
     List<Appointment> findByStatus(AppointmentStatus status);
+
+    // Για το reconciliation: ραντεβού σε μια κατάσταση που δεν έχουν αλλάξει από κάποια στιγμή και πριν
+    @EntityGraph(attributePaths = {"slot", "user"})
+    List<Appointment> findByStatusAndUpdatedAtBefore(AppointmentStatus status, LocalDateTime before);
 
     // Κλειδώνει τη γραμμή του ραντεβού (SELECT ... FOR UPDATE), ώστε δύο ταυτόχρονες
     // αποδοχές/ακυρώσεις του ίδιου ραντεβού να γίνουν η μία μετά την άλλη.

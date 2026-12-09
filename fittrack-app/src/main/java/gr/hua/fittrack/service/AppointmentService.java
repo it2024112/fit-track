@@ -8,6 +8,7 @@ import gr.hua.fittrack.domain.Slot;
 import gr.hua.fittrack.domain.SlotStatus;
 import gr.hua.fittrack.domain.User;
 import gr.hua.fittrack.dto.AppointmentView;
+import gr.hua.fittrack.dto.PendingChargeView;
 import gr.hua.fittrack.exception.AlreadyRefundedException;
 import gr.hua.fittrack.exception.BusinessError;
 import gr.hua.fittrack.exception.BusinessRuleException;
@@ -181,6 +182,56 @@ public class AppointmentService {
         }
     }
 
+    // ---------- για το reconciliation (Χ5, Χ15) ----------
+    // Τις καλεί μόνο το ReconciliationJob (όχι controller), γι' αυτό δεν ελέγχουν email/ρόλο.
+    // Καμία δεν καλεί τη Sessions Service· τις κλήσεις τις κάνει το job, έξω από συναλλαγή.
+
+    // Τα ραντεβού σε ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ που δεν άλλαξαν από το updatedBefore και μετά.
+    // Το job περνά "τώρα - 30 s", ώστε να μην πιάνει ραντεβού που η αποδοχή τους τρέχει ακόμα (έως ~7 s).
+    @Transactional(readOnly = true)
+    public List<PendingChargeView> findPendingCharges(LocalDateTime updatedBefore) {
+        return appointmentRepository
+                .findByStatusAndUpdatedAtBefore(AppointmentStatus.CHARGE_IN_PROGRESS, updatedBefore)
+                .stream()
+                .filter(a -> a.getChargeIdempotencyKey() != null)
+                .map(a -> new PendingChargeView(a.getId(), a.getUser().getId(),
+                        a.getChargeIdempotencyKey(), a.getSlot().getStartTime()))
+                .toList();
+    }
+
+    // ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ → ΕΠΙΒΕΒΑΙΩΜΕΝΟ + chargeId.
+    // Επιστρέφει false αν το ραντεβού δεν ήταν πια σε ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ (π.χ. το έλυσε στο μεταξύ η accept).
+    public boolean confirm(long appointmentId, String chargeId) {
+        Boolean changed = transactionTemplate.execute(status -> {
+            Appointment a = appointmentRepository.findByIdForUpdate(appointmentId)
+                    .orElseThrow(() -> new NotFoundException("Το ραντεβού δεν βρέθηκε."));
+            if (a.getStatus() != AppointmentStatus.CHARGE_IN_PROGRESS) {
+                return false;
+            }
+            a.setStatus(AppointmentStatus.CONFIRMED);
+            a.setChargeId(chargeId);
+            return true;
+        });
+        return Boolean.TRUE.equals(changed);
+    }
+
+    // ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ → ΑΠΟΤΥΧΙΑ ΧΡΕΩΣΗΣ, και η ώρα ξαναγίνεται ελεύθερη αν είναι μελλοντική.
+    // Το job την καλεί όταν η χρέωση απορρίφθηκε (409) ή όταν δεν βρέθηκε (404) και η ώρα πέρασε (Χ15).
+    // Επιστρέφει false αν το ραντεβού δεν ήταν πια σε ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ.
+    public boolean markFailed(long appointmentId) {
+        Boolean changed = transactionTemplate.execute(status -> {
+            Appointment a = appointmentRepository.findByIdForUpdate(appointmentId)
+                    .orElseThrow(() -> new NotFoundException("Το ραντεβού δεν βρέθηκε."));
+            if (a.getStatus() != AppointmentStatus.CHARGE_IN_PROGRESS) {
+                return false;
+            }
+            a.setStatus(AppointmentStatus.CHARGE_FAILED);
+            releaseSlotIfFuture(a);
+            return true;
+        });
+        return Boolean.TRUE.equals(changed);
+    }
+
     // ---------- βοηθητικές μέθοδοι ----------
 
     // Βρίσκει τον συνδεδεμένο χρήστη/trainer από το email και ελέγχει τον ρόλο.
@@ -197,7 +248,7 @@ public class AppointmentService {
                 .orElseThrow(() -> new NotFoundException("Το ραντεβού δεν βρέθηκε."));
     }
 
-    // Νέα συναλλαγή: ξαναφέρνει το ραντεβού, κάνει την αλλαγή και επιστρέφει το view.
+    // Νέα συναλλαγή: ξαναφέρνει το ραντεβού (κλειδωμένο), κάνει την αλλαγή και επιστρέφει το view.
     private AppointmentView update(long appointmentId, Consumer<Appointment> change) {
         return transactionTemplate.execute(status -> {
             Appointment a = appointmentRepository.findByIdForUpdate(appointmentId)
