@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-// Λίστες ραντεβού και αλλαγές κατάστασης (FR7, FR11, FR12, FR13, FR14).
+// Λίστες ραντεβού, αλλαγές κατάστασης και σημειώσεις (FR7, FR11, FR12, FR13, FR14, FR15).
 @Service
 public class AppointmentService {
 
@@ -56,7 +56,7 @@ public class AppointmentService {
     private record PendingCharge(long userId, String key) {}
     private record PendingRefund(String chargeId, String key) {}
 
-    // Τα ραντεβού του χρήστη (FR7).
+    // Τα ραντεβού του χρήστη (FR7). Περιέχουν και τις σημειώσεις του trainer (FR9).
     @Transactional(readOnly = true)
     public List<AppointmentView> listForUser(String userEmail) {
         User user = findUser(userEmail, Role.USER);
@@ -180,6 +180,17 @@ public class AppointmentService {
                     appointmentId, pending.key(), e);
             return view(appointmentId);
         }
+    }
+
+    // Σημείωση του trainer σε δικό του ραντεβού (FR15). Ο χρήστης τη βλέπει στα ραντεβού του (FR9).
+    // Κενό κείμενο σβήνει τη σημείωση. Πετάει NotFoundException (ραντεβού που δεν υπάρχει ή είναι άλλου trainer, R9).
+    public AppointmentView updateNotes(String trainerEmail, long appointmentId, String notes) {
+        return transactionTemplate.execute(status -> {
+            User trainer = findUser(trainerEmail, Role.TRAINER);
+            Appointment a = findOwnedForUpdate(trainer, appointmentId);
+            a.setTrainerNotes(notes == null || notes.isBlank() ? null : notes.trim());
+            return AppointmentView.from(a);
+        });
     }
 
     // ---------- για το reconciliation (Χ5, Χ15) ----------
