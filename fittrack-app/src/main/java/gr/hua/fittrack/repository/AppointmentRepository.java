@@ -2,33 +2,49 @@ package gr.hua.fittrack.repository;
 
 import gr.hua.fittrack.domain.Appointment;
 import gr.hua.fittrack.domain.AppointmentStatus;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
 
-    // Πόσα ενεργά μελλοντικά ραντεβού έχει ο χρήστης (R1, όριο 20)
-    long countByUserIdAndStatusInAndSlotStartTimeAfter(
-            Long userId, Collection<AppointmentStatus> statuses, LocalDateTime now);
+    // R1: πόσα ενεργά μελλοντικά ραντεβού έχει ο χρήστης
+    long countByUserIdAndStatusInAndSlotStartTimeAfter(long userId,
+                                                       Collection<AppointmentStatus> statuses,
+                                                       LocalDateTime after);
 
-    // Τα ραντεβού ενός χρήστη, με το slot και τον trainer (FR7)
+    // Τα ραντεβού του χρήστη (φέρνει μαζί το slot και τον trainer)
     @EntityGraph(attributePaths = {"slot", "slot.trainer"})
-    List<Appointment> findByUserIdOrderBySlotStartTimeDesc(Long userId);
+    List<Appointment> findByUserIdOrderBySlotStartTimeDesc(long userId);
 
-    // Τα ραντεβού ενός trainer, με το slot και τον χρήστη (FR11)
+    // Τα ραντεβού του trainer (φέρνει μαζί το slot και τον χρήστη)
     @EntityGraph(attributePaths = {"slot", "user"})
-    List<Appointment> findBySlotTrainerIdOrderBySlotStartTimeDesc(Long trainerId);
+    List<Appointment> findBySlotTrainerIdOrderBySlotStartTimeDesc(long trainerId);
 
-    // Υπάρχει ενεργό ραντεβού σε αυτό το slot; (FR10: διαγραφή slot μόνο αν δεν υπάρχει)
-    boolean existsBySlotIdAndStatusIn(Long slotId, Collection<AppointmentStatus> statuses);
+    // FR10: έχει το slot ενεργό ραντεβού;
+    boolean existsBySlotIdAndStatusIn(long slotId, Collection<AppointmentStatus> statuses);
 
-    // Έχει ο trainer ραντεβού με αυτόν τον χρήστη; (FR17, R9: προβολή προόδου)
-    boolean existsBySlotTrainerIdAndUserId(Long trainerId, Long userId);
+    // Έχει το slot οποιοδήποτε ραντεβού (και ακυρωμένο); Τότε δεν σβήνεται (foreign key).
+    boolean existsBySlotId(long slotId);
 
-    // Ραντεβού σε συγκεκριμένη κατάσταση, π.χ. CHARGE_IN_PROGRESS για το reconciliation (Χ5)
+    // FR17 / R9: έχει ο trainer ραντεβού με αυτόν τον χρήστη;
+    boolean existsBySlotTrainerIdAndUserId(long trainerId, long userId);
+
+    // Για το reconciliation: τα ραντεβού σε μια κατάσταση (π.χ. CHARGE_IN_PROGRESS)
+    @EntityGraph(attributePaths = {"slot", "user"})
     List<Appointment> findByStatus(AppointmentStatus status);
+
+    // Κλειδώνει τη γραμμή του ραντεβού (SELECT ... FOR UPDATE), ώστε δύο ταυτόχρονες
+    // αποδοχές/ακυρώσεις του ίδιου ραντεβού να γίνουν η μία μετά την άλλη.
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select a from Appointment a where a.id = :id")
+    Optional<Appointment> findByIdForUpdate(@Param("id") long id);
 }
