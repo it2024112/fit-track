@@ -36,3 +36,14 @@ management:
     web:
       exposure:
         include: health
+  endpoint:
+    health:
+      show-components: always      # φαίνεται ΤΙ ελέγχθηκε (ονόματα + UP/DOWN), όχι λεπτομέρειες
+      probes:
+        enabled: true              # /actuator/health/liveness και /actuator/health/readiness
+      group:
+        liveness:
+          include: livenessState   # μόνο "η διεργασία ζει" (καμία εξάρτηση)
+        readiness:
+          include: readinessState, db   # "έτοιμη για κίνηση": ζει ΚΑΙ έχει βάση
+          # Η Sessions Service σκόπιμα ΔΕΝ ελέγχεται εδώ (βλ. handoff)
