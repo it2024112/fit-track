@@ -19,11 +19,13 @@
         <th>Όνομα</th>
         <th>Ειδικότητα</th>
         <th>Βιογραφικό</th>
+        <th></th>
     </tr>
     <tr th:each="t : ${trainers}">
         <td th:text="${t.fullName}">Όνομα</td>
         <td th:text="${t.specialty}">Ειδικότητα</td>
         <td th:text="${t.bio}">Βιογραφικό</td>
+        <td><a th:href="@{/user/trainers/{id}/slots(id=${t.userId})}">Ελεύθερες ώρες</a></td>
     </tr>
 </table>
 

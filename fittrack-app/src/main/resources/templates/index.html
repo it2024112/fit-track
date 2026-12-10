@@ -10,6 +10,7 @@
 
 <div th:if="${loggedIn}">
     <p>Συνδεδεμένος ως <b th:text="${username}">email</b></p>
+    <p><a th:href="@{/user/appointments}">Τα ραντεβού μου</a></p>
     <form th:action="@{/logout}" method="post">
         <button type="submit">Αποσύνδεση</button>
     </form>
