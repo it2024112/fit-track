@@ -41,10 +41,5 @@ public class AuthApiController {
         return tokenService.issue(auth);
     }
 
-    /** Λάθος email ή κωδικός -> 401 με μήνυμα σε JSON. */
-    @ExceptionHandler(AuthenticationException.class)
-    public ResponseEntity<Map<String, String>> badCredentials(AuthenticationException e) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(Map.of("error", "Λάθος email ή κωδικός"));
-    }
+
 }

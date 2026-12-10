@@ -4,6 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 
 /** Σώμα του POST /api/auth/token. */
 public record LoginRequest(
-        @NotBlank String email,
-        @NotBlank String password) {
+        @NotBlank(message = "Το email είναι υποχρεωτικό") String email,
+        @NotBlank(message = "Ο κωδικός είναι υποχρεωτικός") String password) {
 }
