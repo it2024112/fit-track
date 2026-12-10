@@ -56,6 +56,19 @@ services:
     networks:
       - fittrack-net
 
+  # Αποθήκευση των αρχείων με τα πλάνα προπόνησης (χωρίς ανοιχτό port,
+  # τα αρχεία τα δίνει μόνο η εφαρμογή)
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio-data:/data
+    networks:
+      - fittrack-net
+
   # Η εφαρμογή μας
   fittrack-app:
     build: ./fittrack-app
@@ -66,12 +79,17 @@ services:
       SESSIONS_BASE_URL: http://sessions-service:8081/api/v1
       SESSIONS_API_TOKEN: ${SESSIONS_API_TOKEN}
       JWT_SECRET: ${JWT_SECRET}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
     ports:
       - "8080:8080"
     depends_on:
       fittrack-db:
         condition: service_healthy
       sessions-service:
+        condition: service_started
+      minio:
         condition: service_started
     networks:
       - fittrack-net
@@ -82,3 +100,4 @@ networks:
 volumes:
   fittrack-db-data:
   sessions-db-data:
+  minio-data:

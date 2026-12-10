@@ -15,20 +15,47 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB        # τα πλάνα προπόνησης είναι PDF έως 5 MB
+      max-request-size: 6MB     # λίγο παραπάνω, για τα υπόλοιπα πεδία της φόρμας
 # Δικές μας ρυθμίσεις για τη Sessions Service
 fittrack:
   sessions:
     base-url: ${SESSIONS_BASE_URL}
     api-token: ${SESSIONS_API_TOKEN}
+    connect-timeout: 1s       # πόσο περιμένουμε να συνδεθούμε
+    read-timeout: 2s          # πόσο περιμένουμε την απάντηση
+    max-attempts: 3           # συνολικές προσπάθειες (1 + 2 retry)
+    initial-backoff: 300ms    # αναμονή πριν το 1ο retry (μετά διπλασιάζεται)
   jwt:
     secret: ${JWT_SECRET}
     expiration-minutes: 60
+  reconciliation:
+    interval: 60s           # κάθε πόσο τρέχει το job
+    min-age: 30s            # πιάνει μόνο ραντεβού που είναι σε ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ πάνω από τόσο
+  minio:
+    endpoint: ${MINIO_ENDPOINT}
+    access-key: ${MINIO_ACCESS_KEY}
+    secret-key: ${MINIO_SECRET_KEY}
+    bucket: training-plans  # ο «φάκελος» μέσα στο MinIO όπου μπαίνουν τα πλάνα
 
 management:
   endpoints:
     web:
       exposure:
         include: health
+  endpoint:
+    health:
+      show-components: always      # φαίνεται ΤΙ ελέγχθηκε (ονόματα + UP/DOWN), όχι λεπτομέρειες
+      probes:
+        enabled: true              # /actuator/health/liveness και /actuator/health/readiness
+      group:
+        liveness:
+          include: livenessState   # μόνο "η διεργασία ζει" (καμία εξάρτηση)
+        readiness:
+          include: readinessState, db   # "έτοιμη για κίνηση": ζει ΚΑΙ έχει βάση
+          # Η Sessions Service σκόπιμα ΔΕΝ ελέγχεται εδώ (βλ. handoff)
 
 springdoc:
   paths-to-match: /api/**
