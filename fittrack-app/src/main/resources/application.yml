@@ -56,3 +56,8 @@ management:
         readiness:
           include: readinessState, db   # "έτοιμη για κίνηση": ζει ΚΑΙ έχει βάση
           # Η Sessions Service σκόπιμα ΔΕΝ ελέγχεται εδώ (βλ. handoff)
+
+springdoc:
+  paths-to-match: /api/**
+  swagger-ui:
+    path: /swagger-ui.html

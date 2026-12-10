@@ -106,20 +106,25 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
 		</dependency>
-		<dependency>
-			<groupId>io.minio</groupId>
-			<artifactId>minio</artifactId>
-			<version>8.6.0</version>
-		</dependency>
-		<!-- Το MinIO 8 θέλει την OkHttp 4. Το Spring Boot 4 φέρνει την 5, που με Maven δεν έχει τις κλάσεις,
-             γι' αυτό τη δηλώνουμε εδώ με την έκδοση που χρειάζεται το MinIO. -->
-		<dependency>
-			<groupId>com.squareup.okhttp3</groupId>
-			<artifactId>okhttp</artifactId>
-			<version>4.12.0</version>
-		</dependency>
-	</dependencies>
 
+	<dependency>
+		<groupId>org.springdoc</groupId>
+		<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+		<version>3.1.1</version>
+	</dependency>
+	<dependency>
+		<groupId>io.minio</groupId>
+		<artifactId>minio</artifactId>
+		<version>8.6.0</version>
+	</dependency>
+	<!-- Το MinIO 8 θέλει την OkHttp 4. Το Spring Boot 4 φέρνει την 5, που με Maven δεν έχει τις κλάσεις,
+         γι' αυτό τη δηλώνουμε εδώ με την έκδοση που χρειάζεται το MinIO. -->
+	<dependency>
+		<groupId>com.squareup.okhttp3</groupId>
+		<artifactId>okhttp</artifactId>
+		<version>4.12.0</version>
+	</dependency>
+	</dependencies>
 	<build>
 		<plugins>
 			<plugin>

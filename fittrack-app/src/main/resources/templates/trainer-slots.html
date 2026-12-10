@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Οι ώρες μου · FitTrack</title>
+</head>
+<body>
+<h1>Οι ώρες μου (trainer)</h1>
+
+<p th:if="${success}" th:text="${success}" style="color: green;"></p>
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+<h2>Νέα ώρα</h2>
+<form th:action="@{/trainer/slots}" method="post">
+    <label>Έναρξη (ώρα UTC, διάρκεια 60 λεπτά):
+        <input type="datetime-local" name="startTime" step="3600">
+    </label>
+    <button type="submit">Προσθήκη</button>
+</form>
+
+<h2>Όλες οι ώρες</h2>
+<p th:if="${#lists.isEmpty(slots)}">Δεν υπάρχουν ώρες.</p>
+
+<table th:unless="${#lists.isEmpty(slots)}" border="1" cellpadding="6">
+    <tr>
+        <th>Ημερομηνία</th>
+        <th>Ώρα</th>
+        <th>Κατάσταση</th>
+        <th></th>
+    </tr>
+    <tr th:each="s : ${slots}" th:with="st=${#strings.toString(s.status)}">
+        <td th:text="${#temporals.format(s.startTime, 'dd/MM/yyyy')}"></td>
+        <td th:text="${#temporals.format(s.startTime, 'HH:mm')} + ' - ' + ${#temporals.format(s.endTime, 'HH:mm')}"></td>
+        <td th:switch="${st}">
+            <span th:case="'AVAILABLE'">ΕΛΕΥΘΕΡΗ</span>
+            <span th:case="'BOOKED'">ΚΛΕΙΣΜΕΝΗ</span>
+            <span th:case="*" th:text="${st}"></span>
+        </td>
+        <td>
+            <form th:if="${st == 'AVAILABLE'}" th:action="@{/trainer/slots/{id}/delete(id=${s.id})}" method="post">
+                <button type="submit">Διαγραφή</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p><a th:href="@{/trainer/appointments}">Τα ραντεβού μου</a> · <a th:href="@{/}">Αρχική</a></p>
+</body>
+</html>

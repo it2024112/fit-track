@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Τα ραντεβού μου · FitTrack</title></head>
+<body>
+<h1>Τα ραντεβού μου</h1>
+
+<p th:if="${success}" th:text="${success}" style="color:green">επιτυχία</p>
+
+<p th:if="${#lists.isEmpty(appointments)}">Δεν έχετε ραντεβού ακόμα.</p>
+
+<table th:unless="${#lists.isEmpty(appointments)}" border="1" cellpadding="6">
+    <tr>
+        <th>Ημερομηνία</th>
+        <th>Ώρα</th>
+        <th>Trainer</th>
+        <th>Κατάσταση</th>
+        <th>Σημειώσεις trainer</th>
+    </tr>
+    <tr th:each="a : ${appointments}">
+        <td th:text="${#temporals.format(a.startTime, 'dd/MM/yyyy')}">ημερομηνία</td>
+        <td th:text="${#temporals.format(a.startTime, 'HH:mm')}">ώρα</td>
+        <td th:text="${a.trainerName}">trainer</td>
+        <td th:switch="${#strings.toString(a.status)}">
+            <span th:case="'PENDING'">ΣΕ ΑΝΑΜΟΝΗ</span>
+            <span th:case="'CHARGE_IN_PROGRESS'">ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ</span>
+            <span th:case="'CONFIRMED'">ΕΠΙΒΕΒΑΙΩΜΕΝΟ</span>
+            <span th:case="'CHARGE_FAILED'">ΑΠΟΤΥΧΙΑ ΧΡΕΩΣΗΣ</span>
+            <span th:case="'CANCELLED'">ΑΚΥΡΩΜΕΝΟ</span>
+        </td>
+        <td th:text="${a.trainerNotes}">σημειώσεις</td>
+    </tr>
+</table>
+
+<p>
+    <a th:href="@{/trainers}">Αναζήτηση trainers</a> ·
+    <a th:href="@{/}">Αρχική</a>
+</p>
+</body>
+</html>

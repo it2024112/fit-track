@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Ελεύθερες ώρες · FitTrack</title></head>
+<body>
+<h1>Ελεύθερες ώρες</h1>
+
+<p th:if="${error}" th:text="${error}" style="color:red">σφάλμα</p>
+
+<p th:if="${#lists.isEmpty(slots)}">Δεν υπάρχουν ελεύθερες ώρες.</p>
+
+<table th:unless="${#lists.isEmpty(slots)}" border="1" cellpadding="6">
+    <tr>
+        <th>Ημερομηνία</th>
+        <th>Ώρα</th>
+        <th></th>
+    </tr>
+    <tr th:each="s : ${slots}">
+        <td th:text="${#temporals.format(s.startTime, 'dd/MM/yyyy')}">ημερομηνία</td>
+        <td th:text="${#temporals.format(s.startTime, 'HH:mm')} + ' - ' + ${#temporals.format(s.endTime, 'HH:mm')}">ώρα</td>
+        <td>
+            <form th:action="@{/user/bookings}" method="post">
+                <input type="hidden" name="slotId" th:value="${s.id}">
+                <input type="hidden" name="trainerId" th:value="${trainerId}">
+                <button type="submit">Κράτηση</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p>
+    <a th:href="@{/trainers}">Πίσω στους trainers</a> ·
+    <a th:href="@{/user/appointments}">Τα ραντεβού μου</a>
+</p>
+</body>
+</html>
