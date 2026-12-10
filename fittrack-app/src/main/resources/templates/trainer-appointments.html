@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ραντεβού trainer · FitTrack</title>
+</head>
+<body>
+<h1>Τα ραντεβού μου (trainer)</h1>
+
+<p th:if="${success}" th:text="${success}" style="color: green;"></p>
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+<p th:if="${#lists.isEmpty(appointments)}">Δεν υπάρχουν ραντεβού.</p>
+
+<table th:unless="${#lists.isEmpty(appointments)}" border="1" cellpadding="6">
+    <tr>
+        <th>Ημερομηνία</th>
+        <th>Ώρα</th>
+        <th>Χρήστης</th>
+        <th>Κατάσταση</th>
+        <th>Ενέργειες</th>
+    </tr>
+    <tr th:each="a : ${appointments}" th:with="st=${#strings.toString(a.status)}">
+        <td th:text="${#temporals.format(a.startTime, 'dd/MM/yyyy')}"></td>
+        <td th:text="${#temporals.format(a.startTime, 'HH:mm')} + ' - ' + ${#temporals.format(a.endTime, 'HH:mm')}"></td>
+        <td th:text="${a.userName}"></td>
+        <td th:switch="${st}">
+            <span th:case="'PENDING'">ΣΕ ΑΝΑΜΟΝΗ</span>
+            <span th:case="'CHARGE_IN_PROGRESS'">ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ</span>
+            <span th:case="'CONFIRMED'">ΕΠΙΒΕΒΑΙΩΜΕΝΟ</span>
+            <span th:case="'CHARGE_FAILED'">ΑΠΟΤΥΧΙΑ ΧΡΕΩΣΗΣ</span>
+            <span th:case="'CANCELLED'">ΑΚΥΡΩΜΕΝΟ</span>
+        </td>
+        <td>
+            <!-- Σε αναμονή: αποδοχή ή απόρριψη -->
+            <th:block th:if="${st == 'PENDING'}">
+                <form th:action="@{/trainer/appointments/{id}/accept(id=${a.id})}" method="post" style="display:inline;">
+                    <button type="submit">Αποδοχή</button>
+                </form>
+                <form th:action="@{/trainer/appointments/{id}/reject(id=${a.id})}" method="post" style="display:inline;">
+                    <button type="submit">Απόρριψη</button>
+                </form>
+            </th:block>
+            <!-- Επιβεβαιωμένο: ακύρωση -->
+            <form th:if="${st == 'CONFIRMED'}" th:action="@{/trainer/appointments/{id}/cancel(id=${a.id})}" method="post">
+                <button type="submit">Ακύρωση</button>
+            </form>
+            <span th:if="${st == 'CHARGE_IN_PROGRESS'}">σε εκκρεμότητα</span>
+        </td>
+    </tr>
+</table>
+
+<p><a th:href="@{/}">Αρχική</a></p>
+</body>
+</html>
