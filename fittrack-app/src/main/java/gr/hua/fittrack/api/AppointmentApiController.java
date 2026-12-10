@@ -24,6 +24,8 @@ public class AppointmentApiController {
         this.appointmentService = appointmentService;
     }
 
+    // ---------- Χρήστης ----------
+
     // Κράτηση. Ο χρήστης βγαίνει από το JWT, όχι από το σώμα (R9)
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -36,5 +38,33 @@ public class AppointmentApiController {
     @GetMapping
     public List<AppointmentView> myAppointments(Authentication auth) {
         return appointmentService.listForUser(auth.getName());
+    }
+
+    // ---------- Trainer ----------
+
+    // Τα ραντεβού του συνδεδεμένου trainer
+    @GetMapping("/trainer")
+    public List<AppointmentView> trainerAppointments(Authentication auth) {
+        return appointmentService.listForTrainer(auth.getName());
+    }
+
+    // Αποδοχή. Αν η Sessions Service αργεί, γυρνάει CHARGE_IN_PROGRESS
+    @PostMapping("/{id}/accept")
+    public AppointmentView accept(@PathVariable long id, Authentication auth) {
+        return appointmentService.accept(auth.getName(), id);
+    }
+
+    // Απόρριψη ραντεβού σε αναμονή
+    @PostMapping("/{id}/reject")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void reject(@PathVariable long id, Authentication auth) {
+        appointmentService.reject(auth.getName(), id);
+    }
+
+    // Ακύρωση επιβεβαιωμένου ραντεβού (επιστροφή συνεδρίας, R8)
+    @PostMapping("/{id}/cancel")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void cancel(@PathVariable long id, Authentication auth) {
+        appointmentService.cancel(auth.getName(), id);
     }
 }
