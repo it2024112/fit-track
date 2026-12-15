@@ -5,6 +5,7 @@ import gr.hua.fittrack.exception.BusinessRuleException;
 import gr.hua.fittrack.exception.NotFoundException;
 import gr.hua.fittrack.exception.SessionsUnavailableException;
 import gr.hua.fittrack.service.AppointmentService;
+import gr.hua.fittrack.service.ProgressService;
 import gr.hua.fittrack.service.SlotService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.Authentication;
@@ -21,10 +22,13 @@ public class TrainerPagesController {
 
     private final AppointmentService appointmentService;
     private final SlotService slotService;
+    private final ProgressService progressService;
 
-    public TrainerPagesController(AppointmentService appointmentService, SlotService slotService) {
+    public TrainerPagesController(AppointmentService appointmentService, SlotService slotService,
+                                  ProgressService progressService) {
         this.appointmentService = appointmentService;
         this.slotService = slotService;
+        this.progressService = progressService;
     }
 
     // ---------- Ραντεβού ----------
@@ -116,5 +120,38 @@ public class TrainerPagesController {
             ra.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/trainer/slots";
+    }
+
+
+    // Αποθήκευση σημείωσης. Κενό κείμενο σβήνει τη σημείωση
+    @PostMapping("/appointments/{id}/notes")
+    public String updateNotes(@PathVariable long id, @RequestParam(required = false) String notes,
+                              Authentication auth, RedirectAttributes ra) {
+        if (notes != null && notes.length() > 1000) {
+            ra.addFlashAttribute("error", "Η σημείωση είναι έως 1000 χαρακτήρες.");
+            return "redirect:/trainer/appointments";
+        }
+        try {
+            appointmentService.updateNotes(auth.getName(), id, notes);
+            ra.addFlashAttribute("success", "Η σημείωση αποθηκεύτηκε.");
+        } catch (BusinessRuleException | NotFoundException e) {
+            ra.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/trainer/appointments";
+    }
+
+
+
+    // Μόνο για χρήστη που έχει ραντεβού με τον trainer (αλλιώς NotFoundException, R9)
+    @GetMapping("/users/{userId}/progress")
+    public String userProgress(@PathVariable long userId, Authentication auth,
+                               Model model, RedirectAttributes ra) {
+        try {
+            model.addAttribute("entries", progressService.listForTrainer(auth.getName(), userId));
+        } catch (NotFoundException e) {
+            ra.addFlashAttribute("error", e.getMessage());
+            return "redirect:/trainer/appointments";
+        }
+        return "trainer-progress";
     }
 }

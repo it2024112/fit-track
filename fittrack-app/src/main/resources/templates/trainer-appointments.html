@@ -19,11 +19,15 @@
         <th>Χρήστης</th>
         <th>Κατάσταση</th>
         <th>Ενέργειες</th>
+        <th>Σημείωση</th>
     </tr>
     <tr th:each="a : ${appointments}" th:with="st=${#strings.toString(a.status)}">
         <td th:text="${#temporals.format(a.startTime, 'dd/MM/yyyy')}"></td>
         <td th:text="${#temporals.format(a.startTime, 'HH:mm')} + ' - ' + ${#temporals.format(a.endTime, 'HH:mm')}"></td>
-        <td th:text="${a.userName}"></td>
+        <td>
+            <span th:text="${a.userName}"></span><br>
+            <a th:href="@{/trainer/users/{uid}/progress(uid=${a.userId})}">Πρόοδος</a>
+        </td>
         <td th:switch="${st}">
             <span th:case="'PENDING'">ΣΕ ΑΝΑΜΟΝΗ</span>
             <span th:case="'CHARGE_IN_PROGRESS'">ΧΡΕΩΣΗ ΣΕ ΕΞΕΛΙΞΗ</span>
@@ -46,6 +50,13 @@
                 <button type="submit">Ακύρωση</button>
             </form>
             <span th:if="${st == 'CHARGE_IN_PROGRESS'}">σε εκκρεμότητα</span>
+        </td>
+        <td>
+            <!-- Σημείωση του trainer, τη βλέπει και ο χρήστης -->
+            <form th:action="@{/trainer/appointments/{id}/notes(id=${a.id})}" method="post">
+                <input type="text" name="notes" th:value="${a.trainerNotes}" size="25">
+                <button type="submit">Αποθήκευση</button>
+            </form>
         </td>
     </tr>
 </table>
