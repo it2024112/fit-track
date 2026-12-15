@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Η πρόοδός μου · FitTrack</title>
+</head>
+<body>
+<h1>Η πρόοδός μου</h1>
+
+<p th:if="${success}" th:text="${success}" style="color: green;"></p>
+
+<h2>Νέα μέτρηση</h2>
+<form th:action="@{/user/progress}" th:object="${form}" method="post" novalidate>
+    <p>
+        <label>Ημερομηνία: <input type="date" th:field="*{entryDate}"></label>
+        <span th:if="${#fields.hasErrors('entryDate')}" th:errors="*{entryDate}" style="color: red;"></span>
+    </p>
+    <p>
+        <label>Βάρος (kg): <input type="number" step="0.01" th:field="*{weightKg}"></label>
+        <span th:if="${#fields.hasErrors('weightKg')}" th:errors="*{weightKg}" style="color: red;"></span>
+    </p>
+    <p>
+        <label>Σημείωση: <input type="text" th:field="*{note}" size="40"></label>
+        <span th:if="${#fields.hasErrors('note')}" th:errors="*{note}" style="color: red;"></span>
+    </p>
+    <button type="submit">Καταχώρηση</button>
+</form>
+
+<h2>Οι μετρήσεις μου</h2>
+<p th:if="${#lists.isEmpty(entries)}">Δεν υπάρχουν μετρήσεις ακόμα.</p>
+
+<table th:unless="${#lists.isEmpty(entries)}" border="1" cellpadding="6">
+    <tr>
+        <th>Ημερομηνία</th>
+        <th>Βάρος (kg)</th>
+        <th>Σημείωση</th>
+    </tr>
+    <tr th:each="e : ${entries}">
+        <td th:text="${#temporals.format(e.entryDate, 'dd/MM/yyyy')}"></td>
+        <td th:text="${e.weightKg}"></td>
+        <td th:text="${e.note}"></td>
+    </tr>
+</table>
+
+<p><a th:href="@{/user/appointments}">Τα ραντεβού μου</a> · <a th:href="@{/}">Αρχική</a></p>
+</body>
+</html>

@@ -14,7 +14,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import gr.hua.fittrack.dto.ProgressForm;
+import gr.hua.fittrack.service.ProgressService;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
+import java.time.LocalDate;
 
 /** Σελίδες του Χρήστη (ρόλος USER): ελεύθερες ώρες, κράτηση, τα ραντεβού μου. */
 @Controller
@@ -24,13 +30,15 @@ public class UserPagesController {
     private final SlotService slotService;
     private final BookingService bookingService;
     private final AppointmentService appointmentService;
+    private final ProgressService progressService;
 
     public UserPagesController(SlotService slotService,
                                BookingService bookingService,
-                               AppointmentService appointmentService) {
+                               AppointmentService appointmentService, ProgressService progressService) {
         this.slotService = slotService;
         this.bookingService = bookingService;
         this.appointmentService = appointmentService;
+        this.progressService = progressService;
     }
 
     /** Ελεύθερες μελλοντικές ώρες ενός trainer (FR5). */
@@ -68,5 +76,27 @@ public class UserPagesController {
     public String appointments(Authentication auth, Model model) {
         model.addAttribute("appointments", appointmentService.listForUser(auth.getName()));
         return "user-appointments";
+    }
+    // Η σελίδα με τη φόρμα και τις μετρήσεις του χρήστη
+    @GetMapping("/progress")
+    public String progress(Authentication auth, Model model) {
+        ProgressForm form = new ProgressForm();
+        form.setEntryDate(LocalDate.now());
+        model.addAttribute("form", form);
+        model.addAttribute("entries", progressService.listForUser(auth.getName()));
+        return "user-progress";
+    }
+
+    // Νέα μέτρηση. Αν η φόρμα έχει λάθη, δείχνουμε ξανά τη σελίδα με τα μηνύματα
+    @PostMapping("/progress")
+    public String addProgress(@Valid @ModelAttribute("form") ProgressForm form, BindingResult result,
+                              Authentication auth, Model model, RedirectAttributes ra) {
+        if (result.hasErrors()) {
+            model.addAttribute("entries", progressService.listForUser(auth.getName()));
+            return "user-progress";
+        }
+        progressService.addEntry(auth.getName(), form.getEntryDate(), form.getWeightKg(), form.getNote());
+        ra.addFlashAttribute("success", "Η μέτρηση καταχωρήθηκε.");
+        return "redirect:/user/progress";
     }
 }
