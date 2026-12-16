@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Πολύ μεγάλο αρχείο · FitTrack</title>
+</head>
+<body>
+<h1>Το αρχείο είναι πολύ μεγάλο</h1>
+
+<!-- Τη δείχνει το Spring Boot όταν ένα αίτημα από σελίδα ξεπερνά το όριο ανεβάσματος (413) -->
+<p style="color: red;">Το αρχείο ξεπερνά τα 5 MB. Δεκτά είναι μόνο αρχεία PDF έως 5 MB.</p>
+
+<p><a th:href="@{/trainer/plans}">Πίσω στα πλάνα</a> · <a th:href="@{/}">Αρχική</a></p>
+</body>
+</html>

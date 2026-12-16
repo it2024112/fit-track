@@ -10,7 +10,21 @@
 
 <div th:if="${loggedIn}">
     <p>Συνδεδεμένος ως <b th:text="${username}">email</b></p>
-    <p><a th:href="@{/user/appointments}">Τα ραντεβού μου</a></p>
+
+    <!-- Μενού χρήστη -->
+    <ul th:unless="${isTrainer}">
+        <li><a th:href="@{/user/appointments}">Τα ραντεβού μου</a></li>
+        <li><a th:href="@{/user/progress}">Η πρόοδός μου</a></li>
+        <li><a th:href="@{/user/plans}">Τα πλάνα μου</a></li>
+    </ul>
+
+    <!-- Μενού trainer -->
+    <ul th:if="${isTrainer}">
+        <li><a th:href="@{/trainer/appointments}">Τα ραντεβού μου</a></li>
+        <li><a th:href="@{/trainer/slots}">Οι ώρες μου</a></li>
+        <li><a th:href="@{/trainer/plans}">Πλάνα προπόνησης</a></li>
+    </ul>
+
     <form th:action="@{/logout}" method="post">
         <button type="submit">Αποσύνδεση</button>
     </form>

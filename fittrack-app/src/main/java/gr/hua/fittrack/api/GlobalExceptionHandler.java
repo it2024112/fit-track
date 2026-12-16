@@ -18,7 +18,7 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
+
 
 import java.util.stream.Collectors;
 
@@ -56,10 +56,6 @@ public class GlobalExceptionHandler {
         return status(HttpStatus.BAD_REQUEST, "INVALID_FILE", e.getMessage());
     }
 
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public ResponseEntity<ApiError> tooLarge(MaxUploadSizeExceededException e) {
-        return status(HttpStatus.BAD_REQUEST, "INVALID_FILE", "Το αρχείο ξεπερνά τα 5 MB");
-    }
 
     // 401: λάθος email ή κωδικός στο POST /api/auth/token
     @ExceptionHandler(AuthenticationException.class)

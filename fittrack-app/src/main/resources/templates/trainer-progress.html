@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Πρόοδος χρήστη · FitTrack</title>
+</head>
+<body>
+<h1>Πρόοδος χρήστη</h1>
+
+<p th:if="${#lists.isEmpty(entries)}">Ο χρήστης δεν έχει καταγράψει μετρήσεις.</p>
+
+<table th:unless="${#lists.isEmpty(entries)}" border="1" cellpadding="6">
+    <tr>
+        <th>Ημερομηνία</th>
+        <th>Βάρος (kg)</th>
+        <th>Σημείωση</th>
+    </tr>
+    <tr th:each="e : ${entries}">
+        <td th:text="${#temporals.format(e.entryDate, 'dd/MM/yyyy')}"></td>
+        <td th:text="${e.weightKg}"></td>
+        <td th:text="${e.note}"></td>
+    </tr>
+</table>
+
+<p><a th:href="@{/trainer/appointments}">Πίσω στα ραντεβού</a></p>
+</body>
+</html>

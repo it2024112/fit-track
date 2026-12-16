@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Δεν επιτρέπεται · FitTrack</title>
+</head>
+<body>
+<h1>Δεν επιτρέπεται η πρόσβαση</h1>
+
+<!-- Τη δείχνει το Spring Boot όταν ο συνδεδεμένος χρήστης δεν έχει τον σωστό ρόλο (403) -->
+<p style="color: red;">Η σελίδα αυτή δεν είναι διαθέσιμη για τον λογαριασμό σου.</p>
+
+<p><a th:href="@{/}">Αρχική</a></p>
+</body>
+</html>

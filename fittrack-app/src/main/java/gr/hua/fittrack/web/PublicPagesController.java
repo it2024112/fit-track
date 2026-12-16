@@ -34,6 +34,9 @@ public class PublicPagesController {
                 && !(auth instanceof AnonymousAuthenticationToken);
         model.addAttribute("loggedIn", loggedIn);
         model.addAttribute("username", loggedIn ? auth.getName() : null);
+        boolean isTrainer = loggedIn && auth.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_TRAINER"));
+        model.addAttribute("isTrainer", isTrainer);
         return "index";
     }
 

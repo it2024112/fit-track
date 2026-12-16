@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Πλάνα προπόνησης · FitTrack</title>
+</head>
+<body>
+<h1>Πλάνα προπόνησης (trainer)</h1>
+
+<p th:if="${success}" th:text="${success}" style="color: green;"></p>
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+
+<h2>Νέο πλάνο</h2>
+<p th:if="${#maps.isEmpty(users)}">Δεν έχεις ακόμα χρήστες με ραντεβού.</p>
+<form th:unless="${#maps.isEmpty(users)}" th:action="@{/trainer/plans}" method="post" enctype="multipart/form-data">
+    <p>
+        <label>Χρήστης:
+            <select name="userId">
+                <option th:each="u : ${users}" th:value="${u.key}" th:text="${u.value}"></option>
+            </select>
+        </label>
+    </p>
+    <p>
+        <label>Αρχείο (μόνο PDF, έως 5 MB): <input type="file" name="file" accept=".pdf"></label>
+    </p>
+    <button type="submit">Ανέβασμα</button>
+</form>
+
+<h2>Πλάνα που έχω ανεβάσει</h2>
+<p th:if="${#lists.isEmpty(plans)}">Δεν έχεις ανεβάσει πλάνα.</p>
+
+<table th:unless="${#lists.isEmpty(plans)}" border="1" cellpadding="6">
+    <tr>
+        <th>Χρήστης</th>
+        <th>Αρχείο</th>
+        <th>Ανέβηκε</th>
+        <th></th>
+    </tr>
+    <tr th:each="p : ${plans}">
+        <td th:text="${p.userName}"></td>
+        <td th:text="${p.fileName}"></td>
+        <td th:text="${#temporals.format(p.uploadedAt, 'dd/MM/yyyy HH:mm')}"></td>
+        <td><a th:href="@{/trainer/plans/{id}/download(id=${p.id})}">Κατέβασμα</a></td>
+    </tr>
+</table>
+
+<p><a th:href="@{/trainer/appointments}">Τα ραντεβού μου</a> · <a th:href="@{/}">Αρχική</a></p>
+</body>
+</html>
