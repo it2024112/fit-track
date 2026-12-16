@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import gr.hua.fittrack.dto.NotesRequest;
 
 import java.util.List;
 
@@ -66,5 +67,11 @@ public class AppointmentApiController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void cancel(@PathVariable long id, Authentication auth) {
         appointmentService.cancel(auth.getName(), id);
+    }
+    // Σημείωση του trainer σε ραντεβού (FR15). Κενό κείμενο σβήνει τη σημείωση
+    @PutMapping("/{id}/notes")
+    public AppointmentView updateNotes(@PathVariable long id, @Valid @RequestBody NotesRequest request,
+                                       Authentication auth) {
+        return appointmentService.updateNotes(auth.getName(), id, request.notes());
     }
 }
