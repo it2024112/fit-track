@@ -21,6 +21,16 @@ import gr.hua.fittrack.service.ProgressService;
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
 import java.time.LocalDate;
+import gr.hua.fittrack.dto.PlanFile;
+import gr.hua.fittrack.exception.FileStorageException;
+import gr.hua.fittrack.service.TrainingPlanService;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
+import java.nio.charset.StandardCharsets;
 
 /** Σελίδες του Χρήστη (ρόλος USER): ελεύθερες ώρες, κράτηση, τα ραντεβού μου. */
 @Controller
@@ -31,14 +41,16 @@ public class UserPagesController {
     private final BookingService bookingService;
     private final AppointmentService appointmentService;
     private final ProgressService progressService;
+    private final TrainingPlanService trainingPlanService;
 
     public UserPagesController(SlotService slotService,
                                BookingService bookingService,
-                               AppointmentService appointmentService, ProgressService progressService) {
+                               AppointmentService appointmentService, ProgressService progressService, TrainingPlanService trainingPlanService) {
         this.slotService = slotService;
         this.bookingService = bookingService;
         this.appointmentService = appointmentService;
         this.progressService = progressService;
+        this.trainingPlanService = trainingPlanService;
     }
 
     /** Ελεύθερες μελλοντικές ώρες ενός trainer (FR5). */
@@ -98,5 +110,30 @@ public class UserPagesController {
         progressService.addEntry(auth.getName(), form.getEntryDate(), form.getWeightKg(), form.getNote());
         ra.addFlashAttribute("success", "Η μέτρηση καταχωρήθηκε.");
         return "redirect:/user/progress";
+    }
+    // ---------- Πλάνα προπόνησης (FR9) ----------
+
+    // Τα πλάνα που έχουν ανεβάσει οι trainers για τον συνδεδεμένο χρήστη
+    @GetMapping("/plans")
+    public String plans(Authentication auth, Model model) {
+        model.addAttribute("plans", trainingPlanService.listForUser(auth.getName()));
+        return "user-plans";
+    }
+
+    // Κατέβασμα πλάνου (μόνο αν είναι δικό του, αλλιώς 404)
+    @GetMapping("/plans/{id}/download")
+    public ResponseEntity<byte[]> downloadPlan(@PathVariable long id, Authentication auth) {
+        try {
+            PlanFile plan = trainingPlanService.download(auth.getName(), id);
+            return ResponseEntity.ok()
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                            .filename(plan.fileName(), StandardCharsets.UTF_8).build().toString())
+                    .body(plan.content());
+        } catch (NotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        } catch (FileStorageException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
+        }
     }
 }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="el" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Τα πλάνα μου · FitTrack</title>
+</head>
+<body>
+<h1>Τα πλάνα προπόνησής μου</h1>
+
+<p th:if="${#lists.isEmpty(plans)}">Δεν σου έχουν ανεβάσει ακόμα πλάνα.</p>
+
+<table th:unless="${#lists.isEmpty(plans)}" border="1" cellpadding="6">
+    <tr>
+        <th>Trainer</th>
+        <th>Αρχείο</th>
+        <th>Ανέβηκε</th>
+        <th></th>
+    </tr>
+    <tr th:each="p : ${plans}">
+        <td th:text="${p.trainerName}"></td>
+        <td th:text="${p.fileName}"></td>
+        <td th:text="${#temporals.format(p.uploadedAt, 'dd/MM/yyyy HH:mm')}"></td>
+        <td><a th:href="@{/user/plans/{id}/download(id=${p.id})}">Κατέβασμα</a></td>
+    </tr>
+</table>
+
+<p><a th:href="@{/user/appointments}">Τα ραντεβού μου</a> · <a th:href="@{/user/progress}">Η πρόοδός μου</a> · <a th:href="@{/}">Αρχική</a></p>
+</body>
+</html>
