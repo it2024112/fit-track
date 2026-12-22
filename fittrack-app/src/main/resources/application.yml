@@ -44,7 +44,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health
+        include: health,metrics
   endpoint:
     health:
       show-components: always      # φαίνεται ΤΙ ελέγχθηκε (ονόματα + UP/DOWN), όχι λεπτομέρειες
