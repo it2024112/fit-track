@@ -26,3 +26,8 @@ management:
     web:
       exposure:
         include: health
+
+logging:
+  pattern:
+    # Το correlation ID μπαίνει σε κάθε γραμμή log, όπως και στο fittrack-app
+    correlation: "[%X{correlationId:-}] "
