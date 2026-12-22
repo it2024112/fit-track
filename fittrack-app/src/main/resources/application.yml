@@ -61,3 +61,8 @@ springdoc:
   paths-to-match: /api/**
   swagger-ui:
     path: /swagger-ui.html
+
+logging:
+  pattern:
+    # Το correlation ID μπαίνει σε κάθε γραμμή log, π.χ. [3f2a...]
+    correlation: "[%X{correlationId:-}] "
