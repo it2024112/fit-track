@@ -28,6 +28,7 @@ fittrack:
     read-timeout: 2s          # πόσο περιμένουμε την απάντηση
     max-attempts: 3           # συνολικές προσπάθειες (1 + 2 retry)
     initial-backoff: 300ms    # αναμονή πριν το 1ο retry (μετά διπλασιάζεται)
+    balance-cache-ttl: 30s    # πόσο κρατάμε το υπόλοιπο συνεδριών στη μνήμη (Α3)
   jwt:
     secret: ${JWT_SECRET}
     expiration-minutes: 60
