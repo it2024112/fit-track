@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="D6-failure" id="4pe0AZlvRTuEBjZFl7Pf">
-    <mxGraphModel dx="2270" dy="1430" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2339" pageHeight="3300" background="#FFFFFF" math="0" shadow="0">
+    <mxGraphModel dx="1430" dy="996" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2339" pageHeight="3300" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -443,6 +443,9 @@
         </mxCell>
         <mxCell id="ntmo" parent="1" style="text;html=1;align=left;verticalAlign=middle;" value="[timeout] → παραμένει CHARGE_IN_PROGRESS · επόμενος κύκλος" vertex="1">
           <mxGeometry height="30" width="600" x="680" y="1820" as="geometry" />
+        </mxCell>
+        <mxCell id="dG_FjnWA6mEf7IcbBfOQ-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;αν η ώρα του ραντεβού έχει περάσει:&lt;/div&gt;&lt;div&gt;markFailed → CHARGE_FAILED, χωρίς νέο POST&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="390" x="1450" y="1420" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

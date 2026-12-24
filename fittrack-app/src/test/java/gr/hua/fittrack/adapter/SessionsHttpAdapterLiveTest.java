@@ -52,7 +52,8 @@ class SessionsHttpAdapterLiveTest {
                 Duration.ofSeconds(1), Duration.ofSeconds(2), 3, Duration.ofMillis(300));
 
         adapter = new SessionsHttpAdapter(
-                new SessionsClientConfig().sessionsRestClient(props), new BoundedRetry(props));
+                new SessionsClientConfig().sessionsRestClient(props), new BoundedRetry(props),
+                new BalanceCache(Duration.ofSeconds(30)));
 
         admin = RestClient.builder()
                 .baseUrl(BASE + "/admin/faults")
@@ -71,6 +72,28 @@ class SessionsHttpAdapterLiveTest {
     @Test
     void newMemberHas20Sessions() {
         assertEquals(20, adapter.getBalance(newMember()));
+    }
+    // Α3: το 2ο getBalance έρχεται από το cache, χωρίς HTTP κλήση.
+    // Απόδειξη: βάζουμε καθυστέρηση 5 s στη Sessions Service· αν γινόταν κλήση, θα περιμέναμε ~7 s.
+    @Test
+    void secondBalanceComesFromCacheWithoutHttpCall() {
+        long member = newMember();
+        assertEquals(20, adapter.getBalance(member));      // miss: κλήση στη Sessions Service
+
+        setFault("{\"delayMs\":5000}");
+        long start = System.nanoTime();
+        assertEquals(20, adapter.getBalance(member));      // hit: από τη μνήμη
+        long ms = (System.nanoTime() - start) / 1_000_000;
+        assertTrue(ms < 500, "το 2ο getBalance πήρε " + ms + " ms, άρα έγινε HTTP κλήση");
+    }
+
+    // Α3: μετά από χρέωση το cache του μέλους σβήνεται, οπότε βλέπουμε το νέο υπόλοιπο (19, όχι το παλιό 20)
+    @Test
+    void chargeClearsTheCachedBalance() {
+        long member = newMember();
+        assertEquals(20, adapter.getBalance(member));      // μπαίνει στο cache
+        adapter.charge(member, 5001, newKey());
+        assertEquals(19, adapter.getBalance(member));      // νέα κλήση, όχι το 20 από το cache
     }
 
     @Test

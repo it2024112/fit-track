@@ -28,15 +28,22 @@ public class SessionsHttpAdapter implements SessionsPort {
 
     private final RestClient client;
     private final BoundedRetry retry;
+    private final BalanceCache balanceCache;
 
-    public SessionsHttpAdapter(RestClient sessionsRestClient, BoundedRetry retry) {
+    public SessionsHttpAdapter(RestClient sessionsRestClient, BoundedRetry retry, BalanceCache balanceCache) {
         this.client = sessionsRestClient;
         this.retry = retry;
+        this.balanceCache = balanceCache;
     }
 
-    // GET /members/{id}/balance
+    // GET /members/{id}/balance, μέσα από το cache (Α3)
     @Override
     public int getBalance(long memberId) {
+        return balanceCache.get(memberId, () -> fetchBalance(memberId));
+    }
+
+    // Η πραγματική HTTP κλήση· γίνεται μόνο σε cache miss
+    private int fetchBalance(long memberId) {
         try {
             BalanceBody body = retry.call("GET balance (μέλος " + memberId + ")", () ->
                     client.get()
@@ -75,6 +82,9 @@ public class SessionsHttpAdapter implements SessionsPort {
             // timeout / 5xx μετά τα retry, ή χαλασμένη απάντηση: η χρέωση ΜΠΟΡΕΙ να έγινε
             throw new SessionsOutcomeUnknownException(
                     "Άγνωστο αποτέλεσμα χρέωσης (key " + idempotencyKey + ")", e);
+        } finally {
+            // Μετά από κάθε προσπάθεια χρέωσης το υπόλοιπο μπορεί να άλλαξε: δεν κρατάμε το παλιό
+            balanceCache.evict(memberId);
         }
     }
 
