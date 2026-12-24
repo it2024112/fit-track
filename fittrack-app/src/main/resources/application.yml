@@ -45,7 +45,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health
+        include: health,metrics
   endpoint:
     health:
       show-components: always      # φαίνεται ΤΙ ελέγχθηκε (ονόματα + UP/DOWN), όχι λεπτομέρειες
@@ -62,3 +62,8 @@ springdoc:
   paths-to-match: /api/**
   swagger-ui:
     path: /swagger-ui.html
+
+logging:
+  pattern:
+    # Το correlation ID μπαίνει σε κάθε γραμμή log, π.χ. [3f2a...]
+    correlation: "[%X{correlationId:-}] "
