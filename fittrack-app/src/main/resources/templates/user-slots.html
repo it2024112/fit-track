@@ -21,6 +21,7 @@
             <form th:action="@{/user/bookings}" method="post">
                 <input type="hidden" name="slotId" th:value="${s.id}">
                 <input type="hidden" name="trainerId" th:value="${trainerId}">
+                <input type="hidden" name="idempotencyKey" th:value="${#strings.randomAlphanumeric(32)}"/>
                 <button type="submit">Κράτηση</button>
             </form>
         </td>

@@ -45,15 +45,33 @@ public class BookingService {
         this.transactionTemplate = transactionTemplate;
     }
 
+    // Κράτηση χωρίς κλειδί idempotency (όπως πριν την Α2)
+    public AppointmentView book(String userEmail, long slotId) {
+        return book(userEmail, slotId, null);
+    }
+
     // Κλείνει την ώρα για τον χρήστη. Πετάει:
     // NotFoundException, BusinessRuleException (SLOT_IN_PAST, ACTIVE_LIMIT_REACHED, SLOT_TAKEN,
-    // INSUFFICIENT_SESSIONS), SessionsUnavailableException (η Sessions Service δεν απαντά).
-    public AppointmentView book(String userEmail, long slotId) {
+    // INSUFFICIENT_SESSIONS, IDEMPOTENCY_KEY_CONFLICT), SessionsUnavailableException (η Sessions Service δεν απαντά).
+    //
+    // Α2: αν δοθεί κλειδί και έχει ήδη γίνει κράτηση με αυτό, επιστρέφουμε την ίδια κράτηση
+    // (ίδιος χρήστης και ίδια ώρα) ή IDEMPOTENCY_KEY_CONFLICT (άλλη ώρα ή άλλος χρήστης).
+    public AppointmentView book(String userEmail, long slotId, String idempotencyKey) {
+        String key = (idempotencyKey == null || idempotencyKey.isBlank()) ? null : idempotencyKey.trim();
 
         // ---- Φάση 1: πρώτοι έλεγχοι (χωρίς συναλλαγή) ----
         User user = userRepository.findByEmail(userEmail)
                 .filter(u -> u.getRole() == Role.USER)
                 .orElseThrow(() -> new NotFoundException("Ο χρήστης δεν βρέθηκε."));
+
+        // Α2: έχει ήδη γίνει κράτηση με αυτό το κλειδί; Τότε δεν κάνουμε δεύτερη.
+        if (key != null) {
+            AppointmentView earlier = transactionTemplate.execute(s -> earlierBooking(key, user.getId(), slotId));
+            if (earlier != null) {
+                return earlier;
+            }
+        }
+
         Slot slot = slotRepository.findById(slotId)
                 .orElseThrow(() -> new NotFoundException("Η ώρα δεν βρέθηκε."));
 
@@ -74,6 +92,16 @@ public class BookingService {
                 // του ίδιου χρήστη να μη μετρήσουν και οι δύο "19 ενεργά".
                 User lockedUser = userRepository.findByIdForUpdate(user.getId())
                         .orElseThrow(() -> new NotFoundException("Ο χρήστης δεν βρέθηκε."));
+
+                // Α2: ξανά, μετά το κλείδωμα. Αν το ίδιο αίτημα ήρθε δύο φορές μαζί,
+                // το δεύτερο περιμένει εδώ το πρώτο και μετά βρίσκει την κράτησή του.
+                if (key != null) {
+                    AppointmentView earlier = earlierBooking(key, lockedUser.getId(), slotId);
+                    if (earlier != null) {
+                        return earlier;
+                    }
+                }
+
                 Slot freshSlot = slotRepository.findById(slotId)
                         .orElseThrow(() -> new NotFoundException("Η ώρα δεν βρέθηκε."));
 
@@ -81,17 +109,40 @@ public class BookingService {
                 checkRules(lockedUser, freshSlot);
 
                 Appointment appointment = new Appointment(lockedUser, freshSlot);   // νέο = PENDING
+                appointment.setBookingIdempotencyKey(key);
                 freshSlot.setStatus(SlotStatus.BOOKED);
                 appointmentRepository.saveAndFlush(appointment);
 
                 return AppointmentView.from(appointment);
             });
         } catch (DataIntegrityViolationException e) {
+            // Α2: το UNIQUE του κλειδιού σταμάτησε δεύτερη κράτηση με το ίδιο κλειδί
+            if (key != null) {
+                AppointmentView earlier = transactionTemplate.execute(s -> earlierBooking(key, user.getId(), slotId));
+                if (earlier != null) {
+                    return earlier;
+                }
+            }
             // R4 / R11: κάποιος άλλος έκλεισε την ίδια ώρα την ίδια στιγμή.
             // Ο partial unique index της βάσης άφησε μόνο τη μία κράτηση.
             throw new BusinessRuleException(BusinessError.SLOT_TAKEN,
                     "Η ώρα δεν είναι πλέον διαθέσιμη.");
         }
+    }
+
+    // Α2: η κράτηση που έγινε ήδη με αυτό το κλειδί, ή null αν δεν υπάρχει.
+    // Αν το κλειδί χρησιμοποιήθηκε για άλλη ώρα ή από άλλον χρήστη → IDEMPOTENCY_KEY_CONFLICT.
+    // Καλείται μέσα σε συναλλαγή (το AppointmentView διαβάζει και το slot / τον trainer).
+    private AppointmentView earlierBooking(String key, long userId, long slotId) {
+        return appointmentRepository.findByBookingIdempotencyKey(key)
+                .map(a -> {
+                    if (a.getUser().getId() != userId || a.getSlot().getId() != slotId) {
+                        throw new BusinessRuleException(BusinessError.IDEMPOTENCY_KEY_CONFLICT,
+                                "Το κλειδί του αιτήματος έχει ήδη χρησιμοποιηθεί για άλλη κράτηση.");
+                    }
+                    return AppointmentView.from(a);
+                })
+                .orElse(null);
     }
 
     // Οι κανόνες που ελέγχονται και πριν και μέσα στη συναλλαγή (Χ1).

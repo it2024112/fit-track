@@ -70,10 +70,11 @@ public class UserPagesController {
     @PostMapping("/bookings")
     public String book(@RequestParam long slotId,
                        @RequestParam long trainerId,
+                       @RequestParam(required = false) String idempotencyKey,
                        Authentication auth,
                        RedirectAttributes redirect) {
         try {
-            bookingService.book(auth.getName(), slotId);
+            bookingService.book(auth.getName(), slotId, idempotencyKey);
             redirect.addFlashAttribute("success",
                     "Το ραντεβού καταχωρήθηκε και περιμένει επιβεβαίωση από τον trainer.");
             return "redirect:/user/appointments";
