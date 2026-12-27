@@ -46,6 +46,10 @@ public class Appointment {
     @Column(name = "refund_idempotency_key", unique = true)
     private String refundIdempotencyKey;
 
+    // Κλειδί του αιτήματος κράτησης (Α2): ίδιο κλειδί = ίδια κράτηση, όχι δεύτερη
+    @Column(name = "booking_idempotency_key", unique = true)
+    private String bookingIdempotencyKey;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -103,6 +107,9 @@ public class Appointment {
 
     public String getRefundIdempotencyKey() { return refundIdempotencyKey; }
     public void setRefundIdempotencyKey(String refundIdempotencyKey) { this.refundIdempotencyKey = refundIdempotencyKey; }
+
+    public String getBookingIdempotencyKey() { return bookingIdempotencyKey; }
+    public void setBookingIdempotencyKey(String bookingIdempotencyKey) { this.bookingIdempotencyKey = bookingIdempotencyKey; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
 

@@ -10,5 +10,6 @@ public enum BusinessError {
     SLOT_HAS_ACTIVE_APPOINTMENT,  // FR10: δεν σβήνεται ώρα με ενεργό ραντεβού
     APPOINTMENT_IN_PAST,          // R6: δεν γίνεται αποδοχή ραντεβού που πέρασε
     INVALID_STATE,                // η ενέργεια δεν επιτρέπεται στην τωρινή κατάσταση
-    INSUFFICIENT_SESSIONS         // R5: ο χρήστης δεν έχει συνεδρίες
+    INSUFFICIENT_SESSIONS,        // R5: ο χρήστης δεν έχει συνεδρίες
+    IDEMPOTENCY_KEY_CONFLICT      // Α2: το ίδιο κλειδί στάλθηκε για άλλη κράτηση
 }

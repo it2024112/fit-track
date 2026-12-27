@@ -51,4 +51,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select a from Appointment a where a.id = :id")
     Optional<Appointment> findByIdForUpdate(@Param("id") long id);
+
+    // Α2: η κράτηση που έγινε με αυτό το κλειδί (αν υπάρχει)
+    Optional<Appointment> findByBookingIdempotencyKey(String bookingIdempotencyKey);
 }

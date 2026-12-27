@@ -31,8 +31,9 @@ public class AppointmentApiController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AppointmentView book(@Valid @RequestBody BookingRequest request,
+                                @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
                                 Authentication auth) {
-        return bookingService.book(auth.getName(), request.slotId());
+        return bookingService.book(auth.getName(), request.slotId(), idempotencyKey);
     }
 
     // Τα ραντεβού του συνδεδεμένου χρήστη
